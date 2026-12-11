@@ -192,9 +192,85 @@ dialog{background:#15171a;border:1px solid #3a3e46;border-radius:18px;color:var(
 @keyframes lolan-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.signal-pager{scroll-behavior:auto}.signal-dots i{transition:none}.upload-progress::before{animation:none}}
 
+/* ===== LOLAN opening screen ===== */
+#lolan-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#15171c 0%,#0b0c0e 58%,#060607 100%);color:#f5f5f6;transition:opacity .6s ease,visibility .6s ease,transform .6s ease}
+#lolan-splash.leaving{opacity:0;visibility:hidden;transform:scale(1.04)}
+#lolan-splash .sp-aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.55}
+#lolan-splash .sp-aurora i{position:absolute;border-radius:50%;width:46vmax;height:46vmax;animation:sp-drift 14s ease-in-out infinite alternate}
+#lolan-splash .sp-aurora i:nth-child(1){left:-6%;top:6%;background:radial-gradient(circle,#2b3a67aa,transparent 65%)}
+#lolan-splash .sp-aurora i:nth-child(2){right:-10%;bottom:-4%;background:radial-gradient(circle,#4b2a6aa0,transparent 65%);animation-delay:-5s}
+#lolan-splash .sp-aurora i:nth-child(3){left:30%;top:46%;background:radial-gradient(circle,#134e5e88,transparent 65%);animation-delay:-9s}
+#lolan-splash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:24px;text-align:center}
+#lolan-splash .sp-orbit{position:relative;width:min(300px,76vw);aspect-ratio:1/1;display:grid;place-items:center}
+#lolan-splash .sp-ring{position:absolute;inset:0;margin:auto;border-radius:50%;border:1.5px solid #ffffff55;width:36%;aspect-ratio:1/1;opacity:0;animation:sp-ring 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+#lolan-splash .sp-ring:nth-child(2){animation-delay:1.05s}
+#lolan-splash .sp-ring:nth-child(3){animation-delay:2.1s}
+#lolan-splash .sp-mark{position:relative;width:104px;height:104px;border-radius:28px;background:linear-gradient(145deg,#20232a,#0e0f12);border:1px solid #ffffff2b;box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff1f;display:grid;place-items:center;opacity:0;transform:scale(.7);animation:sp-pop .7s .15s cubic-bezier(.2,1.3,.4,1) forwards}
+#lolan-splash .sp-mark svg{width:60px;height:60px;overflow:visible}
+#lolan-splash .sp-l{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:sp-draw 1s .55s ease-out forwards;filter:drop-shadow(0 0 8px #ffffff66)}
+#lolan-splash .sp-chip{position:absolute;display:grid;place-items:center;border-radius:16px;background:#1b1e24f0;border:1px solid #ffffff2e;box-shadow:0 10px 26px #0009;opacity:0;animation:sp-chip .6s forwards,sp-float 4.5s ease-in-out infinite}
+#lolan-splash .sp-chip svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#lolan-splash .sp-chat{width:58px;height:58px;left:2%;top:14%;animation-delay:1.1s,1.7s}
+#lolan-splash .sp-signal{width:50px;height:50px;right:4%;top:6%;animation-delay:1.3s,2.4s}
+#lolan-splash .sp-cinema{width:54px;height:54px;right:8%;bottom:10%;animation-delay:1.5s,3s}
+#lolan-splash .sp-cinema svg{fill:#fff;stroke:none;width:40%;height:40%;margin-left:2px}
+#lolan-splash .sp-word{display:flex;gap:.18em;font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:.32em;margin-right:-.32em}
+#lolan-splash .sp-word span{opacity:0;transform:translateY(14px);animation:sp-rise .6s forwards}
+#lolan-splash .sp-word span:nth-child(1){animation-delay:.9s}
+#lolan-splash .sp-word span:nth-child(2){animation-delay:1s}
+#lolan-splash .sp-word span:nth-child(3){animation-delay:1.1s}
+#lolan-splash .sp-word span:nth-child(4){animation-delay:1.2s}
+#lolan-splash .sp-word span:nth-child(5){animation-delay:1.3s}
+#lolan-splash .sp-tag{position:relative;height:22px;width:min(320px,80vw);color:#a9aeb9;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+#lolan-splash .sp-tag span{position:absolute;inset:0;opacity:0;animation:sp-tag 7.5s infinite}
+#lolan-splash .sp-tag span:nth-child(1){animation-delay:1.5s}
+#lolan-splash .sp-tag span:nth-child(2){animation-delay:4s}
+#lolan-splash .sp-tag span:nth-child(3){animation-delay:6.5s}
+#lolan-splash .sp-bar{position:absolute;left:50%;bottom:max(38px,env(safe-area-inset-bottom));width:min(180px,46vw);height:3px;margin-left:calc(min(180px,46vw)/-2);border-radius:3px;background:#ffffff1f;overflow:hidden}
+#lolan-splash .sp-bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:sp-bar 1.4s ease-in-out infinite}
+@keyframes sp-drift{to{transform:translate3d(8%,-6%,0) scale(1.15)}}
+@keyframes sp-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.7)}}
+@keyframes sp-pop{to{opacity:1;transform:scale(1)}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-chip{to{opacity:1}}
+@keyframes sp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sp-rise{to{opacity:1;transform:none}}
+@keyframes sp-tag{0%{opacity:0;transform:translateY(8px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sp-bar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){#lolan-splash *{animation:none!important}#lolan-splash .sp-mark,#lolan-splash .sp-chip,#lolan-splash .sp-word span{opacity:1;transform:none}#lolan-splash .sp-l{stroke-dashoffset:0}#lolan-splash .sp-tag span:first-child{opacity:1}}
+
   </style>
 </head>
 <body>
+<div id="lolan-splash" role="status" aria-label="Opening LOLAN">
+  <div class="sp-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sp-stage">
+    <div class="sp-orbit" aria-hidden="true">
+      <span class="sp-ring"></span><span class="sp-ring"></span><span class="sp-ring"></span>
+      <div class="sp-mark"><svg viewBox="0 0 64 64"><path class="sp-l" d="M22 17v30h24"/></svg></div>
+      <div class="sp-chip sp-chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div class="sp-chip sp-signal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div>
+      <div class="sp-chip sp-cinema"><svg viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></svg></div>
+    </div>
+    <div class="sp-word" aria-hidden="true"><span>L</span><span>O</span><span>L</span><span>A</span><span>N</span></div>
+    <div class="sp-tag" aria-hidden="true"><span>Conversations</span><span>Moments</span><span>Cinema together</span></div>
+  </div>
+  <div class="sp-bar" aria-hidden="true"><i></i></div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('lolan-splash');if(!el)return;
+  var start=Date.now(),MIN=2600,MAX=12000,done=false;
+  function leave(){if(done)return;done=true;el.classList.add('leaving');setTimeout(function(){el.remove();},700);}
+  function ready(){
+    var ws=document.getElementById('workspace'),av=document.getElementById('auth-view');
+    if(ws&&!ws.hidden)return true;
+    return !!(av&&av.textContent&&av.textContent.indexOf('Opening LOLAN')===-1);
+  }
+  function check(){if(done)return;var wait=MIN-(Date.now()-start);if(ready()){wait>0?setTimeout(leave,wait):leave();return;}if(Date.now()-start>MAX){leave();return;}setTimeout(check,150);}
+  check();
+})();
+</script>
   <a class="skip-link" href="#main-content">Skip to conversations</a>
   <section id="auth-view" class="auth-view" aria-live="polite"><div class="auth-card"><a class="brand" href="#/chats"><span class="brand-mark">L</span>LOLAN</a><p>Opening LOLAN…</p></div></section>
   <div id="workspace" hidden>
@@ -758,4 +834,465 @@ async function preparePhoto(file) {
 }
 function showOnboarding() {
   let photo = null; let photoUrl; let checkTimer; let revision = 0;
-  authScreen(`<h1>Make it yours.</h1><p>Your username is how people find you on LOLAN.</p><form id="profile-create" class="account-form"><label class="photo-choice"><span id="photo-preview" class="avatar">${esc(auth.user?.displayName?.slice(0, 1) || 'L')}</span><span>Choose profile photo<small>Optional · JPEG, PNG or WebP</small></span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Display name<input name="name" maxlength="60" required autocomplete="nickname" value="${esc(auth.user?.displayName || '')}"></label><label>Username<div class="username-field"><span>@</span><input id="username" name="username" pattern="[a-zA-Z][a-zA-Z0-9_]{2,23}" maxlength="24" minlength="3" required autocomplete="off" placeholder="rajola"></div></label><p id="username-state" class="form-hint">3–2
+  authScreen(`<h1>Make it yours.</h1><p>Your username is how people find you on LOLAN.</p><form id="profile-create" class="account-form"><label class="photo-choice"><span id="photo-preview" class="avatar">${esc(auth.user?.displayName?.slice(0, 1) || 'L')}</span><span>Choose profile photo<small>Optional · JPEG, PNG or WebP</small></span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Display name<input name="name" maxlength="60" required autocomplete="nickname" value="${esc(auth.user?.displayName || '')}"></label><label>Username<div class="username-field"><span>@</span><input id="username" name="username" pattern="[a-zA-Z][a-zA-Z0-9_]{2,23}" maxlength="24" minlength="3" required autocomplete="off" placeholder="rajola"></div></label><p id="username-state" class="form-hint">3–24 letters, numbers or underscores.</p><label>About you<textarea name="bio" maxlength="240" rows="2" placeholder="A little about you"></textarea></label><p id="profile-error" class="form-error" role="alert"></p><button class="primary-button auth-submit" type="submit">Create my profile</button></form><button id="switch-account" class="text-button">Use another Google account</button>`);
+  $('#switch-account').onclick = () => auth.signOut().catch(error => toast(error.message));
+  $('#photo-file').onchange = async event => {
+    const current = ++revision;
+    try { const prepared = await preparePhoto(event.target.files[0]); if (current !== revision || !$('#photo-preview')) return; photo = prepared; if (photoUrl) URL.revokeObjectURL(photoUrl); photoUrl = URL.createObjectURL(photo); $('#photo-preview').innerHTML = `<img src="${esc(photoUrl)}" alt="Selected profile photo">`; }
+    catch (error) { if ($('#profile-error')) $('#profile-error').textContent = error.message; }
+  };
+  $('#username').oninput = event => {
+    clearTimeout(checkTimer); const input = event.target.value; $('#username-state').textContent = '3–24 letters, numbers or underscores.';
+    if (!/^[a-z][a-z0-9_]{2,23}$/i.test(input)) return;
+    checkTimer = setTimeout(async () => {
+      try { const result = await auth.request(`/usernames/${encodeURIComponent(input)}`); if ($('#username')?.value === input) $('#username-state').textContent = result.available ? `@${result.username} is available.` : 'That username is already taken.'; }
+      catch (error) { if ($('#username')?.value === input) $('#username-state').textContent = error.message; }
+    }, 350);
+  };
+  $('#profile-create').onsubmit = async event => {
+    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+    button.disabled = true; $('#profile-error').textContent = ''; clearTimeout(checkTimer);
+    try {
+      const values = new FormData(form);
+      await auth.request('/me', { method: 'POST', body: { username: values.get('username'), name: values.get('name'), bio: values.get('bio') } });
+      if (photo) { try { await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); } catch { toast('Profile created. You can retry the photo from your profile.'); } }
+      if (photoUrl) URL.revokeObjectURL(photoUrl); await bootAccount(auth.user);
+    } catch (error) {
+      if (error.code === 'profile_exists') { await bootAccount(auth.user); return; }
+      if ($('#profile-error')) $('#profile-error').textContent = error.message;
+    } finally { if (button.isConnected) button.disabled = false; }
+  };
+}
+
+async function bootAccount(user) {
+  clearAccount(); const epoch = s.epoch;
+  if (!user) { showLogin(); return; }
+  authScreen('<span class="loading-ring" aria-hidden="true"></span><h1>Opening your account…</h1><p>This can take a moment when the server is starting.</p>');
+  try {
+    const result = await auth.request('/me'); if (epoch !== s.epoch) return;
+    if (!result.user) { showOnboarding(); return; }
+    s.self = result.user; s.users.set(result.user.id, result.user);
+    try { s.notify = localStorage.getItem(`lolan.notifications.${s.self.id}`) === 'true'; } catch { s.notify = false; }
+    $('#auth-view').hidden = true; $('#workspace').hidden = false;
+    await syncChats(); if (epoch !== s.epoch) return;
+    route(); connect();
+  } catch (error) {
+    if (epoch !== s.epoch) return;
+    $('#workspace').hidden = true;
+    authScreen(`<h1>Couldn’t open LOLAN.</h1><p>${esc(error.message)}</p><button id="retry-account" class="primary-button">Retry</button><button id="logout-account" class="text-button">Sign out</button>`);
+    $('#retry-account').onclick = () => bootAccount(auth.user);
+    $('#logout-account').onclick = () => auth.signOut().catch(error => toast(error.message));
+  }
+}
+
+function storeUsers(users) { for (const user of users || []) s.users.set(user.id, user); }
+async function syncChats() {
+  if (!s.self) return;
+  if (s.sync) return s.sync;
+  const epoch = s.epoch;
+  const promise = auth.request('/chats').then(result => {
+    if (epoch !== s.epoch) return;
+    storeUsers(result.users); s.chats = result.chats; renderList(); renderNav();
+  }).finally(() => { if (s.sync === promise) s.sync = null; });
+  s.sync = promise; return promise;
+}
+function queueRefresh() {
+  clearTimeout(refreshTimer); refreshTimer = setTimeout(() => syncChats().catch(error => toast(error.message)), 250);
+}
+function renderList() {
+  if (!s.self) return;
+  const query = s.search.trim().toLowerCase().replace(/^@/, '');
+  document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === s.filter)));
+  const found = s.chats.filter(chat => (s.filter !== 'unread' || chat.unread) && `${chatName(chat)} ${peer(chat).username}`.toLowerCase().includes(query));
+  $('#chat-list').innerHTML = found.length ? found.map(chat => `<button class="chat-row${s.selected === chat.id ? ' active' : ''}" data-chat="${esc(chat.id)}" aria-label="${esc(chatName(chat))}">${avatar(peer(chat))}<span class="row-content"><span class="row-top"><span class="row-name">${esc(chatName(chat))}</span><time class="row-time">${chat.lastMessage ? esc(fmt(chat.lastMessage.createdAt)) : ''}</time></span><span class="row-bottom"><span class="row-preview">${esc(preview(chat.lastMessage))}</span>${chat.unread ? `<span class="unread-badge">${Math.min(chat.unread, 99)}</span>` : ''}</span></span></button>`).join('') : `<div class="empty-list"><strong>${query ? 'No matching chats' : s.filter === 'unread' ? 'You’re all caught up' : 'Your conversations start here'}</strong>${query ? 'Try another name.' : s.filter === 'unread' ? 'No unread messages.' : 'Open Contacts to find someone by their @username.'}</div>`;
+  $('#chat-list').querySelectorAll('[data-chat]').forEach(button => button.onclick = () => { location.hash = `/chats/${button.dataset.chat}`; });
+  paintAvatars();
+}
+function renderNav() {
+  if (!s.self) return;
+  $('#floating-nav').innerHTML = `<a class="rail-brand desktop-only" href="#/chats" aria-label="LOLAN home">L</a>` + ['movies', 'calls', 'signals', 'chats'].map(name => `<a class="nav-item" href="#/${name}" title="${name}" aria-label="${name}" ${s.section === name ? 'aria-current="page"' : ''}>${icon(name)}<span class="nav-label">${name[0].toUpperCase() + name.slice(1)}</span></a>`).join('') + `<button class="nav-item desktop-only" id="rail-contacts" aria-label="Contacts" title="Contacts">${icon('contacts')}</button><button class="nav-item desktop-only" id="rail-groups" aria-label="Groups" title="Groups">${icon('group')}</button><span class="rail-spacer desktop-only"></span><button class="nav-item desktop-only" id="rail-settings" aria-label="Settings" title="Settings">${icon('settings')}<span class="nav-label">Settings</span></button><button class="nav-item rail-profile desktop-only" id="rail-profile" aria-label="Your profile" title="Your profile">${avatar(s.self)}</button>`;
+  $('#rail-contacts').onclick = showContacts; $('#rail-groups').onclick = features.groups;
+  $('#mobile-profile').innerHTML = avatar(s.self); $('#mobile-profile').onclick = () => showProfile(s.self);
+  $('#rail-settings').onclick = showSettings; $('#rail-profile').onclick = () => showProfile(s.self); paintAvatars();
+}
+
+async function route() {
+  if (!s.self) return;
+  const parts = location.hash.replace(/^#\/?/, '').split('/'); const old = s.selected;
+  if (parts[0] === 'lolan-cinema' && parts[1]) { const cinemaToken = parts[1]; parts.splice(0, 2, 'movies', 'room', cinemaToken); }
+  s.section = ['movies', 'calls', 'signals'].includes(parts[0]) ? parts[0] : 'chats';
+  $('#chats-view').hidden = s.section !== 'chats'; $('#section-view').hidden = s.section === 'chats';
+  document.body.classList.toggle('mobile-chat-open', s.section === 'chats' && Boolean(parts[1]));
+  renderNav(); document.title = `LOLAN · ${s.section[0].toUpperCase() + s.section.slice(1)}`;
+  if (s.section !== 'chats') {
+    await features.section(s.section, parts);
+    return;
+  }
+  s.selected = parts[1] || ''; if (old !== s.selected) s.reply = null;
+  renderList(); renderConversation();
+  if (s.selected) { try { await loadMessages(s.selected); } catch (error) { toast(error.message); } }
+}
+
+// Messages are kept only in this signed-in page's memory. MongoDB is the
+// source of history; localStorage contains only a notification preference.
+function putMessage(chatId, message) {
+  if (s.hidden.has(message.id)) return;
+  const list = s.messages.get(chatId) || [];
+  const index = list.findIndex(item => item.id === message.id || (item.senderId === message.senderId && item.clientMessageId === message.clientMessageId));
+  if (index >= 0 && !list[index].local && message.local) return;
+  if (index >= 0 && !list[index].local && (list[index].revision || 0) > (message.revision || 0)) return;
+  const value = { ...message, tick: ++mutationTick };
+  if (index < 0) list.push(value); else list[index] = value;
+  list.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+  s.messages.set(chatId, list);
+}
+
+async function loadMessages(chatId, older = false) {
+  if (!s.self || !chatId) return;
+  const key = `${chatId}:${older}`; if (loadingMessages.has(key)) return loadingMessages.get(key);
+  const epoch = s.epoch; const tick = mutationTick; const cursor = older ? s.older.get(chatId) : null;
+  if (older && !cursor) return;
+  const task = auth.request(`/chats/${encodeURIComponent(chatId)}/messages${cursor ? `?before=${encodeURIComponent(cursor)}` : ''}`).then(result => {
+    if (epoch !== s.epoch) return;
+    const log = s.selected === chatId ? $('#message-log') : null;
+    const oldHeight = log?.scrollHeight || 0; const oldTop = log?.scrollTop || 0;
+    // Preserve events that arrived while this HTTP history request was running.
+    const changed = (s.messages.get(chatId) || []).filter(item => older || item.local || item.tick > tick);
+    s.messages.set(chatId, []);
+    for (const message of result.messages) putMessage(chatId, message);
+    for (const message of changed) putMessage(chatId, message);
+    s.older.set(chatId, result.before);
+    renderMessages(chatId, !older);
+    if (older && log) log.scrollTop = oldTop + log.scrollHeight - oldHeight;
+    if (!older) markRead();
+  }).finally(() => { if (loadingMessages.get(key) === task) loadingMessages.delete(key); });
+  loadingMessages.set(key, task); return task;
+}
+
+function renderConversation() {
+  const chat = s.chats.find(item => item.id === s.selected);
+  if (!chat) {
+    $('#conversation').innerHTML = `<div class="live-empty"><span class="empty-monogram">L</span><h2>${s.selected ? 'Conversation unavailable' : 'A little closer, wherever you are.'}</h2><p>${s.selected ? 'Open a conversation from your chats, or find a contact.' : 'Find a contact by their LOLAN username and say hello.'}</p><button id="empty-contacts" class="primary-button">Find a contact</button><a class="text-button" href="#/chats">Your chats</a></div>`;
+    $('#empty-contacts').onclick = showContacts; return;
+  }
+  const user = peer(chat);
+  $('#conversation').innerHTML = `<header class="conversation-header"><a class="icon-button back-chat" href="#/chats" aria-label="Back to chats">${icon('back')}</a><button id="chat-profile" class="profile-link" aria-label="View profile">${avatar(user)}</button><div class="conversation-person"><div class="person-name">${esc(chatName(chat))}</div><div class="person-handle">@${esc(user.username)}</div></div><div class="conversation-actions"><button class="conversation-action" id="audio-call" aria-label="Audio call">${icon('calls')}</button><button class="conversation-action" id="video-call" aria-label="Video call">${icon('video')}</button><button class="conversation-action info-button" id="chat-info" aria-label="Contact information">${icon('info')}</button></div></header><div id="message-log" class="message-log" aria-label="Messages" tabindex="0"></div><div id="typing-status" class="typing-status" role="status"></div><div class="composer-section"><div id="reply-container"></div><form id="composer-form" class="composer"><button type="button" id="attach-button" class="composer-tool" aria-label="Attachments">${icon('plus')}</button><textarea id="message-input" rows="1" maxlength="4000" aria-label="Message" placeholder="Write a message…"></textarea><button type="button" id="voice-button" class="composer-tool" aria-label="Voice note">${icon('mic')}</button><button type="submit" class="send-button" aria-label="Send message">${icon('send')}</button></form><p class="composer-note">Messages are not end-to-end encrypted yet.</p></div>`;
+  $('#chat-profile').onclick = $('#chat-info').onclick = () => showProfile(user);
+  features.mountChat(chat, user);
+  $('#message-input').value = s.drafts.get(chat.id) || '';
+  $('#message-input').oninput = event => {
+    s.drafts.set(chat.id, event.target.value); event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 112)}px`;
+    if (Date.now() - lastTyping > 2500) { lastTyping = Date.now(); sendTyping(Boolean(event.target.value)); }
+  };
+  $('#message-input').onkeydown = event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); $('#composer-form').requestSubmit(); }
+  };
+  $('#composer-form').onsubmit = event => { event.preventDefault(); sendMessage(); };
+  $('#message-log').onscroll = markRead;
+  renderReply(); renderMessages(chat.id, true); paintAvatars();
+}
+
+function renderReply() {
+  if (!$('#reply-container')) return;
+  $('#reply-container').innerHTML = s.reply ? `<div class="reply-preview"><span><small>Replying to @${esc(s.reply.username)}</small><strong>${esc(s.reply.text)}</strong></span><button id="cancel-reply" class="icon-button reply-cancel" aria-label="Cancel reply">${icon('close')}</button></div>` : '';
+  if ($('#cancel-reply')) $('#cancel-reply').onclick = () => { s.reply = null; renderReply(); };
+}
+
+function renderMessages(chatId, bottom = false) {
+  if (s.section !== 'chats' || s.selected !== chatId || !$('#message-log')) return;
+  const log = $('#message-log'); const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
+  const list = s.messages.get(chatId) || [];
+  let day = '';
+  log.innerHTML = (s.older.get(chatId) ? '<button id="load-older" class="text-button load-older">Load earlier messages</button>' : '') + list.map(message => {
+    const mine = message.senderId === s.self.id; const date = new Date(message.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    const divider = date === day ? '' : `<div class="day-divider">${esc(date)}</div>`; day = date;
+    const source = list.find(item => item.id === message.replyTo?.id);
+    const quoted = source?.deleted ? 'Message deleted' : message.replyTo?.text;
+    const reactions = new Map(); for (const reaction of message.reactions || []) reactions.set(reaction.emoji, (reactions.get(reaction.emoji) || 0) + 1);
+    return divider + `<article class="message${mine ? ' mine' : ''}${message.deleted ? ' message-deleted' : ''}"><div class="bubble-wrap">${message.replyTo ? `<div class="reply-quote"><span>@${esc(message.replyTo.username)}</span><strong>${esc(quoted)}</strong></div>` : ''}<div class="bubble${message.deleted ? ' deleted-bubble' : ''}">${features.linkify(message.deleted ? 'Message deleted' : message.text)}${features.mediaMarkup(message)}</div>${reactions.size ? `<div class="reaction-row">${[...reactions].map(([emoji, count]) => `<button class="reaction" data-react-message="${esc(message.id)}" data-emoji="${esc(emoji)}" aria-label="React ${esc(emoji)}">${esc(emoji)} ${count}</button>`).join('')}</div>` : ''}<div class="message-meta"><time datetime="${esc(message.createdAt)}">${esc(fmt(message.createdAt))}</time>${message.edited && !message.deleted ? '<span>Edited</span>' : ''}${mine ? `<span class="message-status">${message.local === 'failed' ? 'Not sent' : message.local ? 'Sending…' : 'Sent'}</span>` : ''}${message.local === 'failed' ? `<button class="retry-message" data-retry="${esc(message.id)}">Retry</button>` : ''}</div></div>${!message.local ? `<button class="message-more" data-message="${esc(message.id)}" aria-label="Message actions">${icon('dots')}</button>` : ''}</article>`;
+  }).join('') || `<div class="empty-list">${loadingMessages.has(`${chatId}:false`) ? 'Loading messages…' : 'Say hello to start this conversation.'}</div>`;
+  features.bindMedia(log);
+  log.querySelectorAll('[data-message]').forEach(button => button.onclick = () => showMessageActions(chatId, button.dataset.message));
+  log.querySelectorAll('[data-retry]').forEach(button => button.onclick = () => deliver(chatId, button.dataset.retry));
+  log.querySelectorAll('[data-react-message]').forEach(button => button.onclick = () => react(chatId, button.dataset.reactMessage, button.dataset.emoji));
+  if ($('#load-older')) $('#load-older').onclick = async event => { event.target.disabled = true; try { await loadMessages(chatId, true); } catch (error) { toast(error.message); if (event.target.isConnected) event.target.disabled = false; } };
+  if (bottom || nearBottom) log.scrollTop = log.scrollHeight;
+}
+
+function sendMessage() {
+  const input = $('#message-input'); const content = input?.value.trim();
+  if (!content || !s.selected || content.length > 4000) return;
+  const nonce = crypto.randomUUID(); const chatId = s.selected;
+  putMessage(chatId, { id: `local-${nonce}`, chatId, senderId: s.self.id, clientMessageId: nonce, text: content, createdAt: new Date().toISOString(), local: 'sending', replyTo: s.reply ? { ...s.reply } : null, reactions: [] });
+  s.drafts.delete(chatId); input.value = ''; input.style.height = 'auto'; s.reply = null; renderReply(); sendTyping(false);
+  renderMessages(chatId, true); deliver(chatId, `local-${nonce}`);
+}
+
+async function deliver(chatId, messageId) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId);
+  if (!item?.local || item.inflight) return;
+  item.inflight = true; item.local = 'sending'; renderMessages(chatId);
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request(`/chats/${chatId}/messages`, { method: 'POST', body: { clientMessageId: item.clientMessageId, text: item.text, ...(item.replyTo ? { replyId: item.replyTo.id } : {}) } });
+    if (epoch !== s.epoch) return;
+    putMessage(chatId, result.message); renderMessages(chatId, true); queueRefresh(); markRead();
+  } catch (error) {
+    if (epoch !== s.epoch) return;
+    // A WebSocket acknowledgement may already have replaced this optimistic
+    // item even if the HTTP response was interrupted. Never mark that failed.
+    const pending = (s.messages.get(chatId) || []).find(message => message.id === messageId && message.local);
+    if (pending) { pending.inflight = false; pending.local = 'failed'; toast(error.message); renderMessages(chatId); }
+  }
+}
+
+async function markRead() {
+  if (document.visibilityState !== 'visible' || s.section !== 'chats') return;
+  const chatId = s.selected; const log = $('#message-log');
+  if (!chatId || !log || log.scrollHeight - log.scrollTop - log.clientHeight > 90) return;
+  const last = (s.messages.get(chatId) || []).filter(item => !item.local).at(-1);
+  if (!last || readPositions.get(chatId) === last.id) return;
+  const epoch = s.epoch; readPositions.set(chatId, last.id);
+  try {
+    await auth.request(`/chats/${chatId}/read`, { method: 'PUT', body: { messageId: last.id } });
+    if (epoch !== s.epoch) return;
+    const chat = s.chats.find(item => item.id === chatId); if (chat) chat.unread = 0; renderList();
+  } catch { if (epoch === s.epoch && readPositions.get(chatId) === last.id) readPositions.delete(chatId); }
+}
+
+async function react(chatId, messageId, emoji) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item || item.deleted) return;
+  const selected = item.reactions?.some(reaction => reaction.userId === s.self.id && reaction.emoji === emoji);
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request(`/chats/${chatId}/messages/${messageId}/reaction`, { method: 'PUT', body: { emoji: selected ? '' : emoji } });
+    if (epoch !== s.epoch) return; putMessage(chatId, result.message); renderMessages(chatId);
+  } catch (error) { if (epoch === s.epoch) toast(error.message); }
+}
+
+function showMessageActions(chatId, messageId) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item) return;
+  const mine = item.senderId === s.self.id; const epoch = s.epoch;
+  const element = dialog('message', heading('Message', 'message-title') + `<p class="action-excerpt">${esc(item.deleted ? 'Message deleted' : item.text)}</p><div class="message-action-list">${!item.deleted ? `<button id="reply-action">${icon('reply')}Reply</button><button id="copy-action">Copy text</button><div class="reaction-picker">${['👍', '❤️', '😂', '👏', '😮', '😢'].map(emoji => `<button data-reaction="${emoji}" aria-label="React ${emoji}">${emoji}</button>`).join('')}</div>${mine ? `<button id="edit-action">${icon('edit')}Edit message</button>` : ''}` : ''}<button id="delete-me">${icon('trash')}Delete for me</button>${mine && !item.deleted ? `<button id="delete-all" class="danger-action">${icon('trash')}Delete for everyone</button>` : ''}</div><p class="form-error" id="action-error" role="alert"></p>`);
+  if ($('#reply-action')) $('#reply-action').onclick = () => { s.reply = { id: item.id, text: item.text, username: s.users.get(item.senderId)?.username || 'user' }; element.close(); renderReply(); $('#message-input')?.focus(); };
+  if ($('#copy-action')) $('#copy-action').onclick = async () => { try { await navigator.clipboard.writeText(item.text); element.close(); toast('Copied.'); } catch { toast('Copy is unavailable in this browser. You can select the message text.'); } };
+  element.querySelectorAll('[data-reaction]').forEach(button => button.onclick = () => { element.close(); react(chatId, messageId, button.dataset.reaction); });
+  if ($('#edit-action')) $('#edit-action').onclick = () => {
+    element.innerHTML = heading('Edit message', 'message-title') + `<form id="edit-form" class="account-form"><label>Message<textarea id="edit-content" maxlength="4000" required rows="4">${esc(item.text)}</textarea></label><p id="action-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Save changes</button></form>`;
+    element.querySelector('[data-close]').onclick = () => element.close();
+    $('#edit-form').onsubmit = async event => {
+      event.preventDefault(); const button = event.currentTarget.querySelector('button'); button.disabled = true;
+      try { const result = await auth.request(`/chats/${chatId}/messages/${messageId}`, { method: 'PATCH', body: { text: $('#edit-content').value } }); if (epoch !== s.epoch) return; putMessage(chatId, result.message); element.close(); renderMessages(chatId); queueRefresh(); }
+      catch (error) { if (epoch === s.epoch && $('#action-error')) $('#action-error').textContent = error.message; }
+      finally { button.disabled = false; }
+    };
+  };
+  const remove = scope => async event => {
+    if (!confirm(scope === 'everyone' ? 'Delete this message for everyone? Copies already seen or saved cannot be recalled.' : 'Hide this message from your account?')) return;
+    const button = event.currentTarget; button.disabled = true;
+    try {
+      const result = await auth.request(`/chats/${chatId}/messages/${messageId}?scope=${scope}`, { method: 'DELETE' });
+      if (epoch !== s.epoch) return;
+      if (scope === 'me') hideMessage(chatId, messageId); else putMessage(chatId, result.message);
+      element.close(); renderMessages(chatId); queueRefresh();
+    } catch (error) { if (epoch === s.epoch && $('#action-error')) $('#action-error').textContent = error.message; }
+    finally { button.disabled = false; }
+  };
+  $('#delete-me').onclick = remove('me'); if ($('#delete-all')) $('#delete-all').onclick = remove('everyone');
+}
+
+function hideMessage(chatId, id) { s.hidden.add(id); s.messages.set(chatId, (s.messages.get(chatId) || []).filter(item => item.id !== id)); }
+
+function disconnect() {
+  clearTimeout(s.reconnect); s.reconnect = null;
+  const socket = s.socket; s.socket = null; socket?.close();
+}
+function sendTyping(active) { if (s.socket?.readyState === WebSocket.OPEN && s.socket.authenticated && s.selected) s.socket.send(JSON.stringify({ type: 'typing', chatId: s.selected, active })); }
+function connect() {
+  if (!s.self || s.socket) return;
+  const url = new URL('/ws', auth.server); url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  const socket = new WebSocket(url); s.socket = socket; const epoch = s.epoch;
+  $('#connection-state').textContent = 'Connecting…';
+  socket.onopen = async () => {
+    try { const token = await auth.token(); if (s.socket === socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'auth', token })); }
+    catch { socket.close(); }
+  };
+  socket.onerror = () => {}; // The close handler owns retries and user status.
+  socket.onclose = event => {
+    if (s.socket !== socket || epoch !== s.epoch) return;
+    s.socket = null;
+    if (event.code === 4008) { $('#connection-state').textContent = 'Close another LOLAN tab, then reload.'; return; }
+    $('#connection-state').textContent = 'Reconnecting…';
+    s.reconnect = setTimeout(() => connect(), Math.min(30000, 1000 * 2 ** Math.min(retryCount++, 5)) + Math.random() * 500);
+  };
+  socket.onmessage = event => {
+    if (s.socket !== socket || epoch !== s.epoch) return;
+    let data; try { data = JSON.parse(event.data); } catch { return; }
+    if (data.type === 'ready') {
+      if (data.userId !== s.self.id) { socket.close(); return; }
+      socket.authenticated = true; retryCount = 0; $('#connection-state').textContent = 'Connected';
+      syncChats().then(async () => {
+        if (epoch !== s.epoch) return;
+        if (s.selected && s.section === 'chats') { if (!$('#message-log')) renderConversation(); await loadMessages(s.selected); }
+      }).catch(error => { if (epoch === s.epoch) toast(error.message); }); return;
+    }
+    if (!socket.authenticated) return;
+    features.event(data);
+    if (['message.created', 'message.updated'].includes(data.type) && data.message) {
+      const known = (s.messages.get(data.chatId) || []).some(item => item.id === data.message.id);
+      putMessage(data.chatId, data.message); renderMessages(data.chatId); markRead(); queueRefresh();
+      if (data.type === 'message.created' && !known && data.message.senderId !== s.self.id) notifyMessage(data);
+    } else if (data.type === 'message.hidden') { hideMessage(data.chatId, data.messageId); renderMessages(data.chatId); queueRefresh(); }
+    else if (data.type === 'chats.changed') queueRefresh();
+    else if (data.type === 'chats.read') { const chat = s.chats.find(item => item.id === data.chatId); if (chat) chat.unread = 0; renderList(); }
+    else if (data.type === 'typing' && data.chatId === s.selected && $('#typing-status')) {
+      clearTimeout(typingTimer); $('#typing-status').classList.toggle('is-typing',data.active === true); $('#typing-status').textContent = data.active ? `@${s.users.get(data.userId)?.username || 'Contact'} is writing` : '';
+      typingTimer = setTimeout(() => { if ($('#typing-status')) { $('#typing-status').textContent = ''; $('#typing-status').classList.remove('is-typing'); } }, 4000);
+    }
+  };
+}
+
+function notifyMessage(event) {
+  if (!s.notify || document.visibilityState === 'visible' || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try {
+    const notification = new Notification('New message on LOLAN', { body: `@${s.users.get(event.message.senderId)?.username || 'A contact'} sent you a message.`, tag: `lolan-${event.chatId}` });
+    notification.onclick = () => { window.focus(); location.hash = `/chats/${event.chatId}`; notification.close(); };
+    setTimeout(() => notification.close(), 12000);
+  } catch { /* Some mobile browsers require service-worker push instead. */ }
+}
+
+async function openDirect(user) {
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request('/chats/direct', { method: 'POST', body: { userId: user.id } });
+    if (epoch !== s.epoch) return;
+    storeUsers(result.users); s.chats = [result.chat, ...s.chats.filter(item => item.id !== result.chat.id)];
+    document.querySelectorAll('dialog[open]').forEach(element => element.close());
+    const hash = `#/chats/${result.chat.id}`;
+    if (location.hash === hash) route(); else location.hash = hash;
+    renderList();
+  } catch (error) { if (epoch === s.epoch) toast(error.message); }
+}
+
+async function saveContact(user, save) {
+  const epoch = s.epoch;
+  await auth.request(`/contacts/${encodeURIComponent(user.id)}`, { method: save ? 'PUT' : 'DELETE' });
+  if (epoch !== s.epoch) return;
+  if (save) s.contacts.add(user.id); else s.contacts.delete(user.id);
+  toast(save ? 'Contact saved.' : 'Contact removed.');
+}
+
+async function showContacts() {
+  const epoch = s.epoch;
+  const element = dialog('contact', heading('Contacts', 'contact-title') + `<label class="search-box">${icon('search')}<input id="contact-search" type="search" placeholder="Find @username" aria-label="Find a LOLAN username" maxlength="25" autocomplete="off"></label><p id="contact-status" class="form-hint">Loading your contacts…</p><div id="contact-results" class="contact-list"></div>`);
+  let timer; let revision = 0; let saved = [];
+  const draw = users => {
+    if (epoch !== s.epoch || !element.open || !$('#contact-results')) return;
+    storeUsers(users);
+    $('#contact-results').innerHTML = users.map(user => `<div class="live-contact"><button class="contact-row" data-person="${esc(user.id)}">${avatar(user)}<span><strong>${esc(user.name)}</strong><span class="person-handle">@${esc(user.username)}</span></span></button><button class="icon-button" data-open="${esc(user.id)}" aria-label="Message ${esc(user.name)}" title="Message">${icon('chats')}</button></div>`).join('');
+    element.querySelectorAll('[data-person]').forEach(button => button.onclick = () => { element.close(); showProfile(s.users.get(button.dataset.person)); });
+    element.querySelectorAll('[data-open]').forEach(button => button.onclick = async () => { button.disabled = true; await openDirect(s.users.get(button.dataset.open)); if (button.isConnected) button.disabled = false; });
+    paintAvatars();
+  };
+  $('#contact-search').oninput = event => {
+    clearTimeout(timer); const current = ++revision; const query = event.target.value.trim().replace(/^@/, '');
+    if (!query) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; return; }
+    if (query.length < 2) { draw([]); $('#contact-status').textContent = 'Enter at least two characters.'; return; }
+    $('#contact-status').textContent = 'Searching…';
+    timer = setTimeout(async () => {
+      try {
+        const result = await auth.request(`/users?q=${encodeURIComponent(query)}`);
+        if (epoch !== s.epoch || current !== revision || !element.open || !$('#contact-status')) return;
+        draw(result.users); $('#contact-status').textContent = result.users.length ? 'Select a profile or start a chat.' : 'No matching usernames.';
+      } catch (error) { if (epoch === s.epoch && current === revision && $('#contact-status')) $('#contact-status').textContent = error.message; }
+    }, 350);
+  };
+  element.addEventListener('close', () => clearTimeout(timer), { once: true });
+  try {
+    const result = await auth.request('/contacts'); if (epoch !== s.epoch) return;
+    saved = result.users; s.contacts = new Set(saved.map(user => user.id)); storeUsers(saved);
+    if (revision === 0 && element.open && $('#contact-status')) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; }
+  } catch (error) { if (epoch === s.epoch && element.open && $('#contact-status')) $('#contact-status').textContent = error.message; }
+}
+
+function showProfile(user) {
+  if (!user || !s.self) return;
+  const mine = user.id === s.self.id; const epoch = s.epoch;
+  const element = dialog('profile', heading(mine ? 'Your profile' : 'Profile', 'profile-title') + `<div class="profile-content-wrap">${avatar(user)}<h3>${esc(user.name)}</h3><p class="person-handle">@${esc(user.username)}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}</div>` + (mine ? `<form id="profile-edit" class="account-form"><label>Display name<input name="name" maxlength="60" required value="${esc(user.name)}"></label><label>About you<textarea name="bio" maxlength="240" rows="2">${esc(user.bio)}</textarea></label><label>Change profile photo<input id="edit-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="profile-edit-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Save changes</button></form><div class="button-row"><button id="profile-settings" class="text-button">Settings</button><button id="profile-logout" class="text-button">Sign out</button></div>` : `<div class="button-row"><button id="profile-message" class="primary-button">${icon('chats')}Message</button><button id="profile-contact" class="secondary-button">${s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'}</button></div><p class="profile-note">You connect through your LOLAN username. Your Google email is not shown to other users.</p>`));
+  paintAvatars();
+  if (mine) {
+    $('#profile-settings').onclick = () => { element.close(); showSettings(); };
+    $('#profile-logout').onclick = async () => { try { await features.signOut(); } catch (error) { toast(error.message); } };
+    $('#profile-edit').onsubmit = async event => {
+      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]'); button.disabled = true;
+      const values = new FormData(form); const file = $('#edit-photo').files[0]; let saved = false;
+      try {
+        const photo = file ? await preparePhoto(file) : null;
+        const result = await auth.request('/me', { method: 'PATCH', body: { name: values.get('name'), bio: values.get('bio') } });
+        if (epoch !== s.epoch) return;
+        s.self = result.user; storeUsers([result.user]); saved = true;
+        if (photo) { const uploaded = await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); if (epoch !== s.epoch) return; s.self = uploaded.user; storeUsers([uploaded.user]); }
+        renderNav(); renderList(); element.close(); toast('Profile updated.');
+      } catch (error) { if (epoch === s.epoch && $('#profile-edit-error')) { $('#profile-edit-error').textContent = `${saved ? 'Name and bio saved. Photo: ' : ''}${error.message}`; renderNav(); } }
+      finally { button.disabled = false; }
+    };
+  } else {
+    $('#profile-message').onclick = async event => { const button = event.currentTarget; button.disabled = true; await openDirect(user); if (button.isConnected) button.disabled = false; };
+    $('#profile-contact').onclick = async event => {
+      const button = event.currentTarget; button.disabled = true;
+      try { await saveContact(user, !s.contacts.has(user.id)); if (epoch === s.epoch && element.open) button.textContent = s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'; }
+      catch (error) { if (epoch === s.epoch) toast(error.message); }
+      finally { button.disabled = false; }
+    };
+    auth.request('/contacts').then(result => { if (epoch !== s.epoch || !element.open || !$('#profile-contact')) return; s.contacts = new Set(result.users.map(item => item.id)); $('#profile-contact').textContent = s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'; }).catch(() => {});
+  }
+}
+
+function showSettings() {
+  const epoch = s.epoch;
+  const element = dialog('settings', heading('Settings', 'settings-title') + `<div class="setting-row"><div><strong>Browser notifications</strong><p>Receive message alerts on supported browsers.</p></div><input id="browser-notifications" type="checkbox" aria-label="Browser notifications" ${s.notify ? 'checked' : ''}></div><p class="profile-note">Background notifications require browser permission and server notification settings.</p><p class="profile-note">This release uses Google sign-in and secure connections, but messages are stored as readable text on the server. End-to-end encryption will be a separate upgrade.</p><button id="settings-profile" class="text-button">Edit your profile</button>`);
+  $('#settings-profile').onclick = () => { element.close(); showProfile(s.self); };
+  $('#browser-notifications').onchange = async event => {
+    const input = event.currentTarget; input.disabled = true;
+    try {
+      if (input.checked) {
+        if (!('Notification' in window)) throw new Error('This browser does not support these notifications.');
+        const permission = await Notification.requestPermission();
+        if (epoch !== s.epoch) return;
+        if (permission !== 'granted') throw new Error('Notifications are blocked. You can allow them in your browser’s site settings.');
+      }
+      if (epoch !== s.epoch) return; await features.enablePush(input.checked); s.notify = input.checked;
+      try { localStorage.setItem(`lolan.notifications.${s.self.id}`, String(s.notify)); } catch { /* Memory-only preference remains usable. */ }
+    } catch (error) { if (epoch === s.epoch) { s.notify = false; input.checked = false; toast(error.message); } }
+    finally { input.disabled = false; }
+  };
+}
+
+$('#search-icon').innerHTML = icon('search');
+$('#chat-search').oninput = event => { s.search = event.target.value; renderList(); };
+document.querySelectorAll('[data-filter]').forEach(button => button.onclick = () => { s.filter = button.dataset.filter; renderList(); });
+$('#contacts-button').onclick = showContacts;
+window.addEventListener('hashchange', () => route());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !s.self) return;
+  if (!s.socket) { clearTimeout(s.reconnect); connect(); }
+  const epoch = s.epoch;
+  syncChats().then(() => { if (epoch === s.epoch && s.section === 'chats' && s.selected) return loadMessages(s.selected); }).catch(error => { if (epoch === s.epoch) toast(error.message); });
+});
+window.addEventListener('pagehide', disconnect);
+window.addEventListener('pageshow', () => { if (s.self) connect(); });
+
+// Support /lolan-cinema/ROOM paths on hosts that rewrite unknown paths to index.html.
+const cinemaPath = location.pathname.match(/\/lolan-cinema\/([^/]+)\/?$/);
+if (cinemaPath) history.replaceState(null, '', `${location.pathname.slice(0, cinemaPath.index)}/#/lolan-cinema/${cinemaPath[1]}`);
+
+if (location.protocol === 'file:') {
+  authScreen(`<h1>LOLAN needs a web address.</h1><p>Open this page through a web server (any static host or a local server). Double-clicking <code>index.html</code> uses a <code>file://</code> address, which blocks Firebase and module scripts.</p><p class="form-hint">For quick local testing, use VS Code Live Server, or run <code>python -m http.server 5500</code> inside the <code>frontend</code> folder and open <code>http://localhost:5500</code>.</p>`);
+} else {
+  try { auth = await createAuth(config); auth.onChange(user => bootAccount(user)); }
+  catch (error) { authScreen(`<h1>Finish connecting LOLAN.</h1><p>${esc(error.message)}</p><p class="form-hint">Check the CONFIG block at the top of this page’s script (Render URL and Firebase web settings).</p>`); }
+}
+
+  </script>
+</body>
+</html>
