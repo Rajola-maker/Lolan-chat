@@ -8,7 +8,26 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>LOLAN</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M22 17v30h24' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M22 17v30h24' fill='none' stroke='white' stroke-width='7' Additional Requirement — Full-Screen Audio & Video Call UI (Matching LOLAN Design System):
+Use the exact same #09090B obsidian, #141417 frosted glass, and #6366F1 electric indigo design system for all call screens (full-screen pages, never small popup cards):
+
+1. Active Audio Call Screen:
+- Top bar: Minimize chevron button (collapses call into a sleek floating top bar so the user can still browse Chats), centered "LOLAN AUDIO" status pill with green/indigo dot, "+ Add" participant button, and quick "Open Chat" icon.
+- Center: Large circular contact avatar with animated concentric pulsing indigo sound-wave rings (reacting gently to voice/ringing state), bold contact name, and live call timer + "HD Voice" badge (or "Calling..." / "Ringing..." state).
+- Quick LOLAN Action: Subtle "Start Watch Room" pill above the dock so callers can jump straight into watching a movie together.
+- Bottom frosted control dock (#141417 with 1px #27272A border & backdrop blur): 4 circular buttons with clear labels — Mute Mic (with active toggle state), Speaker, Switch to Video, and a glowing red End Call button.
+
+2. Active Video Call Screen:
+- Full-screen remote video feed filling the viewport cleanly (with smooth dark avatar fallback if the remote camera is off).
+- Floating frosted top pill: Minimize button, contact name + live call timer, and Flip Camera icon, plus a small "HD" quality pill below.
+- Picture-in-Picture (PiP) self-view: Rounded vertical thumbnail in the top-right corner with a subtle #6366F1 border (tappable/draggable to snap between corners).
+- Bottom frosted glass control dock: 5 circular buttons — Mute Mic, Toggle Camera, Speaker, Quick Emoji/Screen Effects (sending floating reactions like ❤️ 🔥 😂 over the video), and glowing red End Call button.
+- Auto-hide or dim controls gently after inactivity on video calls, and tap anywhere to bring them back.
+
+3. Incoming Call & Minimized Call Bar:
+- Incoming Call: Full-screen blurred dark overlay with pulsing indigo avatar rings, caller name, "Incoming Audio / Video Call", and swipe/tap Accept (indigo/green) & Decline (red) buttons.
+- Minimized Call Bar: When the user taps Minimize during a call, show a slim glowing indigo pill bar at the top of the app (`Sarah Jenkins · 04:28 · Tap to return`) with a quick Mute & End button.
+-linecap='round'/%3E%3C/svg%3E">
 
   <style>
 :root{color-scheme:dark;--bg:#0b0c0e;--panel:#101113;--surface:#1a1c1f;--selected:#202226;--line:#27292e;--text:#f5f5f6;--muted:#9a9da5;--quiet:#747983;--radius:12px;--rail:96px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;font-size:16px}
@@ -193,41 +212,6 @@ dialog{background:#15171a;border:1px solid #3a3e46;border-radius:18px;color:var(
 @media(prefers-reduced-motion:reduce){.signal-pager{scroll-behavior:auto}.signal-dots i{transition:none}.upload-progress::before{animation:none}}
 
 /* ===== LOLAN opening screen ===== */
-#lolan-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#15171c 0%,#0b0c0e 58%,#060607 100%);color:#f5f5f6;transition:opacity .6s ease,visibility .6s ease,transform .6s ease}
-#lolan-splash.leaving{opacity:0;visibility:hidden;transform:scale(1.04)}
-#lolan-splash .sp-aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.55}
-#lolan-splash .sp-aurora i{position:absolute;border-radius:50%;width:46vmax;height:46vmax;animation:sp-drift 14s ease-in-out infinite alternate}
-#lolan-splash .sp-aurora i:nth-child(1){left:-6%;top:6%;background:radial-gradient(circle,#2b3a67aa,transparent 65%)}
-#lolan-splash .sp-aurora i:nth-child(2){right:-10%;bottom:-4%;background:radial-gradient(circle,#4b2a6aa0,transparent 65%);animation-delay:-5s}
-#lolan-splash .sp-aurora i:nth-child(3){left:30%;top:46%;background:radial-gradient(circle,#134e5e88,transparent 65%);animation-delay:-9s}
-#lolan-splash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:24px;text-align:center}
-#lolan-splash .sp-orbit{position:relative;width:min(300px,76vw);aspect-ratio:1/1;display:grid;place-items:center}
-#lolan-splash .sp-ring{position:absolute;inset:0;margin:auto;border-radius:50%;border:1.5px solid #ffffff55;width:36%;aspect-ratio:1/1;opacity:0;animation:sp-ring 3.2s cubic-bezier(.2,.6,.3,1) infinite}
-#lolan-splash .sp-ring:nth-child(2){animation-delay:1.05s}
-#lolan-splash .sp-ring:nth-child(3){animation-delay:2.1s}
-#lolan-splash .sp-mark{position:relative;width:104px;height:104px;border-radius:28px;background:linear-gradient(145deg,#20232a,#0e0f12);border:1px solid #ffffff2b;box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff1f;display:grid;place-items:center;opacity:0;transform:scale(.7);animation:sp-pop .7s .15s cubic-bezier(.2,1.3,.4,1) forwards}
-#lolan-splash .sp-mark svg{width:60px;height:60px;overflow:visible}
-#lolan-splash .sp-l{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:sp-draw 1s .55s ease-out forwards;filter:drop-shadow(0 0 8px #ffffff66)}
-#lolan-splash .sp-chip{position:absolute;display:grid;place-items:center;border-radius:16px;background:#1b1e24f0;border:1px solid #ffffff2e;box-shadow:0 10px 26px #0009;opacity:0;animation:sp-chip .6s forwards,sp-float 4.5s ease-in-out infinite}
-#lolan-splash .sp-chip svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#lolan-splash .sp-chat{width:58px;height:58px;left:2%;top:14%;animation-delay:1.1s,1.7s}
-#lolan-splash .sp-signal{width:50px;height:50px;right:4%;top:6%;animation-delay:1.3s,2.4s}
-#lolan-splash .sp-cinema{width:54px;height:54px;right:8%;bottom:10%;animation-delay:1.5s,3s}
-#lolan-splash .sp-cinema svg{fill:#fff;stroke:none;width:40%;height:40%;margin-left:2px}
-#lolan-splash .sp-word{display:flex;gap:.18em;font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:.32em;margin-right:-.32em}
-#lolan-splash .sp-word span{opacity:0;transform:translateY(14px);animation:sp-rise .6s forwards}
-#lolan-splash .sp-word span:nth-child(1){animation-delay:.9s}
-#lolan-splash .sp-word span:nth-child(2){animation-delay:1s}
-#lolan-splash .sp-word span:nth-child(3){animation-delay:1.1s}
-#lolan-splash .sp-word span:nth-child(4){animation-delay:1.2s}
-#lolan-splash .sp-word span:nth-child(5){animation-delay:1.3s}
-#lolan-splash .sp-tag{position:relative;height:22px;width:min(320px,80vw);color:#a9aeb9;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
-#lolan-splash .sp-tag span{position:absolute;inset:0;opacity:0;animation:sp-tag 7.5s infinite}
-#lolan-splash .sp-tag span:nth-child(1){animation-delay:1.5s}
-#lolan-splash .sp-tag span:nth-child(2){animation-delay:4s}
-#lolan-splash .sp-tag span:nth-child(3){animation-delay:6.5s}
-#lolan-splash .sp-bar{position:absolute;left:50%;bottom:max(38px,env(safe-area-inset-bottom));width:min(180px,46vw);height:3px;margin-left:calc(min(180px,46vw)/-2);border-radius:3px;background:#ffffff1f;overflow:hidden}
-#lolan-splash .sp-bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:sp-bar 1.4s ease-in-out infinite}
 @keyframes sp-drift{to{transform:translate3d(8%,-6%,0) scale(1.15)}}
 @keyframes sp-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.7)}}
 @keyframes sp-pop{to{opacity:1;transform:scale(1)}}
@@ -237,26 +221,127 @@ dialog{background:#15171a;border:1px solid #3a3e46;border-radius:18px;color:var(
 @keyframes sp-rise{to{opacity:1;transform:none}}
 @keyframes sp-tag{0%{opacity:0;transform:translateY(8px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-8px)}}
 @keyframes sp-bar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
-@media(prefers-reduced-motion:reduce){#lolan-splash *{animation:none!important}#lolan-splash .sp-mark,#lolan-splash .sp-chip,#lolan-splash .sp-word span{opacity:1;transform:none}#lolan-splash .sp-l{stroke-dashoffset:0}#lolan-splash .sp-tag span:first-child{opacity:1}}
 
-  </style>
-</head>
+  
+<style id="lolan-v2">
+/* ===== LOLAN v2 design system ===== */
+:root{--bg:#09090B;--panel:#09090B;--surface:#141417;--selected:#141417;--line:#27272A;--text:#FAFAFA;--muted:#A1A1AA;--quiet:#A1A1AA;--ac:#6366F1;--r:16px}
+body,main,.conversation,.conversation-sidebar{background:#09090B}
+#lolan-splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#09090B;transition:opacity .7s}
+#lolan-splash.leaving{opacity:0;pointer-events:none}
+#lolan-splash[data-theme=cinema]{background:radial-gradient(circle at 50% 40%,#2a1030,#09090B 70%);--ac:#E11D48}
+#lolan-splash[data-theme=aurora]{background:radial-gradient(circle at 30% 20%,#064e3b66,transparent 55%),radial-gradient(circle at 80% 80%,#4c1d9566,#09090B 60%);--ac:#34D399}
+.sp-stage{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 28px}
+.sp-orbit{position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:10px}
+.sp-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ac,#6366F1);opacity:.5;animation:orb 6s linear infinite}
+.sp-ring:before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--ac,#6366F1);box-shadow:0 0 12px var(--ac,#6366F1)}
+.sp-ring.r2{inset:-16px;opacity:.25;animation-duration:9s;animation-direction:reverse}
+.sp-mark{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:48px;font-weight:700;background:var(--ac,#6366F1);color:#fff;animation:aura 2.4s ease-in-out infinite}
+.sp-word{font-size:26px;font-weight:700;letter-spacing:8px;padding-left:8px}.sp-tag{font-size:13px;color:#A1A1AA;max-width:290px;line-height:1.5}
+.sp-bar{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));width:160px;height:3px;border-radius:9px;background:#27272A;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:50%;border-radius:9px;background:linear-gradient(90deg,transparent,var(--ac,#6366F1),transparent);animation:shim 1.3s ease-in-out infinite}
+@keyframes orb{to{transform:rotate(360deg)}}@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(220%)}}
+@keyframes aura{50%{box-shadow:0 0 56px 10px color-mix(in srgb,var(--ac,#6366F1) 60%,transparent)}0%,100%{box-shadow:0 0 22px 2px color-mix(in srgb,var(--ac,#6366F1) 40%,transparent)}}
+/* header, search, filters, rows */
+.sidebar-brand{position:relative}.brand-mark{background:var(--ac);border:0;border-radius:12px;color:#fff;width:36px;height:36px}
+.connection-state{position:absolute;top:30px;left:61px;font-size:0;width:9px;height:9px;padding:0;margin:0;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 #22C55E88;animation:pulse 2s infinite}
+.connection-state:before{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #0000}}
+.search-box,.composer{background:#141417;border:1px solid #27272A;border-radius:var(--r);min-height:44px}
+.filters button{border:1px solid #27272A;border-radius:99px;min-height:44px;padding:0 16px}.filters button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.chat-row{min-height:72px;border-radius:var(--r)}.chat-row.active{background:#141417}.chat-row.active:before{background:var(--ac)}
+.avatar{border:1px solid #27272A;background:#141417}.unread-badge{background:var(--ac);color:#fff;border-radius:99px}
+.icon-button{min-width:44px;min-height:44px;border-radius:50%}
+.primary-button,.edit-save,.auth-submit{background:var(--ac);color:#fff;border:0;border-radius:99px;min-height:44px;padding:0 22px;font-weight:600}
+.secondary-button{background:#141417;border:1px solid #27272A;border-radius:99px;min-height:44px;color:#FAFAFA}
+.account-form input:not([type=file]):not([type=checkbox]),.account-form textarea,.message-action-list textarea{background:#141417;border:1px solid #27272A;border-radius:14px;color:#FAFAFA;min-height:44px}
+/* bubbles */
+.bubble{background:#141417;border:1px solid #27272A;border-radius:18px 18px 18px 6px}
+.message.mine .bubble{background:var(--ac);border-color:var(--ac);color:#fff;border-radius:18px 18px 6px 18px}
+.send-button{background:var(--ac);color:#fff;border-radius:50%;width:44px;height:44px;box-shadow:0 0 18px #6366F188}
+/* LOLAN orb receipts */
+.message-status{font-size:0!important;display:inline-flex;align-items:center;margin-left:6px;vertical-align:middle}
+.message-status:before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #A1A1AA;box-sizing:border-box}
+.message-status.delivered:before{background:#A1A1AA}.message-status.seen:before{background:var(--ac);border-color:var(--ac);box-shadow:0 0 8px var(--ac)}
+/* bottom nav */
+.floating-nav{position:fixed;left:0;right:0;bottom:0;width:100%;flex-direction:row;justify-content:space-around;border:0;border-top:1px solid #27272A;border-radius:0;background:#09090Bcc;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:6px 8px max(8px,env(safe-area-inset-bottom));gap:0}
+@media(max-width:740px){.floating-nav{right:0}.nav-item{flex:1;min-height:52px}.nav-item[href$=chats]{order:1}.nav-item[href$=signals]{order:2}.nav-item[href$=movies]{order:3}.nav-item[href$=calls]{order:4}.nav-item[aria-current=page]{color:var(--ac);background:none}main{padding-right:0!important;padding-bottom:70px}.mobile-chat-open main{padding-bottom:0}}
+body:has(dialog[open]) .floating-nav,.mobile-chat-open .floating-nav,body:has(#workspace.mobile-chat-open) #fab{display:none!important}
+/* FAB */
+#fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;font-size:30px;display:grid;place-items:center;box-shadow:0 8px 28px #6366F188;z-index:6}
+body:has(#section-view:not([hidden])) #fab,body:has(dialog[open]) #fab{display:none}
+/* full-screen pages */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#09090B;color:#FAFAFA;overflow-y:auto;animation:slidein .28s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#09090B}
+dialog>*:not(.dialog-heading){margin-left:16px;margin-right:16px;max-width:calc(100% - 32px)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}}@keyframes slideup{from{transform:translateY(60px)}}
+.dialog-heading{position:sticky;top:0;z-index:3;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#09090Bee;border-bottom:1px solid #27272A;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dialog-heading h2{font-size:18px}.dialog-heading .icon-button svg{display:none}.dialog-heading .icon-button:before{content:"←";font-size:24px}
+#message-dialog{inset:auto 0 0 0;height:auto;max-height:82dvh;border-radius:24px 24px 0 0;border-top:1px solid #27272A;background:#141417;animation:slideup .25s ease-out}
+#message-dialog::backdrop{background:#000a}#message-dialog .dialog-heading{background:#141417;border:0}
+.contact-row,.setting-row,.profile-content-wrap,.call-contact,.live-contact{background:#141417;border:1px solid #27272A;border-radius:var(--r);min-height:56px;margin-top:10px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+/* toggles + dropzones */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:99px;background:#27272A;position:relative;transition:.2s;cursor:pointer;border:0;margin:0}
+input[type=checkbox]:after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s}
+input[type=checkbox]:checked{background:var(--ac)}input[type=checkbox]:checked:after{transform:translateX(20px)}
+input[type=file]{display:block;width:100%;padding:26px 12px;border:1.5px dashed #3F3F46;border-radius:var(--r);background:#141417;color:#A1A1AA;text-align:center;min-height:88px}
+input[type=file]::file-selector-button{margin-right:12px;padding:10px 18px;border:0;border-radius:99px;background:var(--ac);color:#fff;font-weight:600}
+/* skeleton, toast, signals, nav lists */
+.loading-ring{border:0!important;animation:none!important;width:100%!important;height:14px!important;border-radius:8px;background:linear-gradient(90deg,#141417 25%,#27272A 50%,#141417 75%);background-size:200% 100%;animation:sk 1.2s infinite!important}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom))!important;background:#141417;border:1px solid #27272A;border-radius:99px;padding:12px 20px;box-shadow:0 8px 30px #000a;max-width:90vw}
+.signal-card,.feature-page .media-card,.attachment-card,.call-directory{border-radius:var(--r);border-color:#27272A;background:#141417}
+.reaction{border-radius:99px;background:#141417;border:1px solid #27272A}
+/* chat screen effects */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx span{position:absolute;bottom:-30px;font-size:28px;animation:rise var(--d) ease-out forwards}
+@keyframes rise{to{transform:translate(var(--x),-105vh) rotate(40deg);opacity:0}}
+.fx-glow:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #6366F155;animation:glow 2.4s forwards;z-index:49}@keyframes glow{to{opacity:0}}
+.theme-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.theme-pills button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #27272A;background:#141417;color:#A1A1AA}.theme-pills button[aria-pressed=true]{border-color:var(--ac);color:#fff;background:#6366F133}
+
+#live-call-dialog{background:#09090B;overflow:hidden;color:#FAFAFA;padding:0}#live-call-dialog>*{margin:0;max-width:none}
+#live-call-dialog::backdrop{background:#09090B}
+#live-call-dialog .call-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#6366F126,transparent 60%);pointer-events:none}
+#live-call-dialog #remote-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#09090B}
+#live-call-dialog.aud #remote-video{width:1px;height:1px;opacity:0}
+#live-call-dialog.vid .call-bg{background:linear-gradient(#0008,transparent 25%,transparent 70%,#000a)}
+.call-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(14px,env(safe-area-inset-top)) 14px 0;z-index:3}
+.ctop,.lpill{min-height:44px;min-width:44px;border-radius:99px;background:#141417cc;border:1px solid #27272A;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#FAFAFA;padding:0 12px}.ctop.wide{margin-left:auto;font-weight:600}
+.lpill{font-size:12px;letter-spacing:1px;margin:0 auto}.lpill i{width:8px;height:8px;border-radius:50%;background:#22C55E}
+.ctop svg{width:20px;height:20px}.ctitle{flex:1;text-align:center;font-weight:600;background:#14141799;border:1px solid #27272A55;border-radius:99px;min-height:44px;display:grid;place-items:center;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hdpill{position:absolute;top:max(70px,calc(env(safe-area-inset-top) + 60px));left:50%;transform:translateX(-50%);font-size:12px;background:#14141799;border-radius:99px;padding:4px 12px;z-index:3}
+.call-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding-bottom:60px}
+.rings{position:relative;width:150px;height:150px;display:grid;place-items:center;margin-bottom:46px}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #6366F1;opacity:0;animation:ring 3s ease-out infinite}.rings i:nth-child(2){animation-delay:.75s}.rings i:nth-child(3){animation-delay:1.5s}.rings i:nth-child(4){animation-delay:2.25s}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.5);opacity:0}}
+.cav .avatar{width:150px;height:150px;font-size:56px;border:3px solid #6366F1;box-shadow:0 0 40px #6366F166}.cav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.call-center h2{font-size:28px}.csub{color:#A1A1AA}.hd{font-size:10px;background:#27272A;padding:2px 5px;border-radius:4px}.cstat{font-size:12px;color:#71717A}
+#live-call-dialog.vid.is-live .call-center,#live-call-dialog.vid.is-live .rings i{opacity:0}#live-call-dialog.vid .call-center{z-index:0}
+.room-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:99px;background:#141417;border:1px solid #27272A;color:#FAFAFA;z-index:3}
+.dock{position:absolute;left:14px;right:14px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:flex-start;padding:14px 8px;background:#141417cc;border:1px solid #27272A;border-radius:28px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:4;transition:opacity .35s}
+.dock.inc{justify-content:space-evenly}.cc{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#A1A1AA}
+.cbtn{width:58px;height:58px;border-radius:50%;background:#27272A;color:#fff;display:grid;place-items:center}.cbtn.on{background:#FAFAFA;color:#09090B}
+.cbtn.end{background:#EF4444;box-shadow:0 0 22px #EF444488}.cbtn.end svg{transform:rotate(135deg)}.cbtn.ok{background:#22C55E;box-shadow:0 0 22px #22C55E77}
+#live-call-dialog.vid .cbtn{width:52px;height:52px}
+.pip{position:absolute;top:96px;right:14px;width:104px;height:150px;object-fit:cover;border-radius:16px;border:2px solid #6366F1;box-shadow:0 0 20px #6366F166;background:#141417;z-index:5;transition:.25s}
+#live-call-dialog.aud .pip{display:none}
+#live-call-dialog.vid.dim .dock,#live-call-dialog.vid.dim .call-top,#live-call-dialog.vid.dim .hdpill{opacity:.0;pointer-events:none}
+#live-call-dialog.incoming .call-bg{background:radial-gradient(circle,#6366F133,#09090Bf2 70%);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+#live-call-dialog.incoming .pip{display:none}
+.fx-strip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px 10px;border-radius:99px;background:#141417dd;border:1px solid #27272A;z-index:6}.fx-strip[hidden]{display:none}.fx-strip button{font-size:26px;min-width:44px;min-height:44px}
+.call-float{position:absolute;bottom:130px;font-size:34px;z-index:7;pointer-events:none;animation:cfl 2.4s ease-out forwards}@keyframes cfl{to{transform:translateY(-55vh) scale(1.4);opacity:0}}
+#call-mini{position:fixed;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;z-index:200;display:flex;gap:6px;align-items:center;padding:4px;border-radius:99px;background:#6366F1;box-shadow:0 6px 28px #6366F188}
+.mini-main{flex:1;min-height:44px;text-align:left;padding:0 14px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}.mini-main i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite;flex:none}
+.mini-b{width:44px;height:44px;border-radius:50%;background:#09090B55;color:#fff;display:grid;place-items:center}.mini-b.end{background:#EF4444}.mini-b.end svg{transform:rotate(135deg)}.mini-b svg{width:20px;height:20px}#call-mini.muted #mini-mute{background:#fff;color:#09090B}
+</style>
 <body>
-<div id="lolan-splash" role="status" aria-label="Opening LOLAN">
-  <div class="sp-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="sp-stage">
-    <div class="sp-orbit" aria-hidden="true">
-      <span class="sp-ring"></span><span class="sp-ring"></span><span class="sp-ring"></span>
-      <div class="sp-mark"><svg viewBox="0 0 64 64"><path class="sp-l" d="M22 17v30h24"/></svg></div>
-      <div class="sp-chip sp-chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
-      <div class="sp-chip sp-signal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div>
-      <div class="sp-chip sp-cinema"><svg viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></svg></div>
-    </div>
-    <div class="sp-word" aria-hidden="true"><span>L</span><span>O</span><span>L</span><span>A</span><span>N</span></div>
-    <div class="sp-tag" aria-hidden="true"><span>Conversations</span><span>Moments</span><span>Cinema together</span></div>
-  </div>
+<div id="lolan-splash" role="status" aria-label="Opening LOLAN" data-theme="obsidian">
+  <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><div class="sp-mark">L</div></div>
+  <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
   <div class="sp-bar" aria-hidden="true"><i></i></div>
 </div>
+<script>try{var t=localStorage.getItem('lolan.openTheme');if(t)document.getElementById('lolan-splash').dataset.theme=t}catch(e){}</script>
 <script>
 (function(){
   var el=document.getElementById('lolan-splash');if(!el)return;
@@ -314,7 +399,6 @@ const config = {
   // Existing VIDROOM metadata service; player sources live in features.js.
   // Base URL of the Videasy embed player. Paths used: /movie/{tmdbId} and /tv/{tmdbId}/{season}/{episode}.
   // Change this one line if Videasy's documented embed host differs.
-  VIDEASY_BASE: 'https://videasy.xyz',
   MOVIE_SERVER: 'https://vidroom-backend-1.onrender.com'
 };
 
@@ -559,14 +643,62 @@ function createFeatures(ctx) {
     $('#call-history').innerHTML=data.calls.map(c=>{const uid=c.memberIds.find(i=>i!==s.self.id);return `<div class="history-row"><span>${icon(c.mode==='video'?'video':'calls')}</span><div><strong>${esc(s.users.get(uid)?.name||'LOLAN contact')}</strong><p>${esc(c.mode)} · ${esc(c.status)} · ${esc(new Date(c.createdAt).toLocaleString())}</p></div><button class="secondary-button" data-recall="${esc(c.chatId)}" data-mode="${esc(c.mode)}">Call</button></div>`;}).join('')||'<p class="empty-list">Your calls will appear here. Open a chat to start an audio or video call.</p>';
     root.querySelectorAll('[data-recall]').forEach(b=>b.onclick=safe(()=>startCall(b.dataset.recall,b.dataset.mode)));
   }
+  let tick=null,t0=0,facing='user',hideT=null;
+  const other=()=>{const id=(activeCall?.memberIds||[]).find(i=>i!==s.self.id)||activeCall?.callerId;return s.users.get(id)||{id:'',name:'LOLAN contact'};};
+  const mmss=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
+  function callStatus(incoming){
+    if(!activeCall)return;const live=activeCall.status==='accepted';if(live&&!t0)t0=Date.now();
+    const txt=live?mmss(Date.now()-t0):(incoming?'Incoming '+activeCall.mode+' call':(activeCall.status==='ringing'?'Ringing…':'Calling…'));
+    const el=$('#call-timer');if(el)el.innerHTML=live?`${txt} · <b class="hd">HD</b> ${activeCall.mode==='video'?'Video':'Voice'}`:txt;
+    const m=$('#mini-timer');if(m)m.textContent=live?txt:'Calling…';
+    const d=$('#live-call-dialog');if(d)d.classList.toggle('is-live',live);
+  }
+  function showMini(){
+    const d=$('#live-call-dialog');d?.close();let m=$('#call-mini');if(!m){m=document.createElement('div');m.id='call-mini';document.body.append(m);}
+    m.innerHTML=`<button class="mini-main" id="mini-open"><i></i>${esc(other().name)} · <span id="mini-timer"></span> · Tap to return</button><button id="mini-mute" class="mini-b" aria-label="Mute">${icon('mic')}</button><button id="mini-end" class="mini-b end" aria-label="End call">${icon('calls')}</button>`;
+    $('#mini-open').onclick=()=>{m.remove();d?.showModal();};
+    $('#mini-mute').onclick=()=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);m.classList.toggle('muted');};
+    $('#mini-end').onclick=safe(()=>endCall(activeCall?.status==='ringing'&&activeCall.callerId!==s.self.id?'decline':'end'));callStatus();
+  }
+  function wake(d){d.classList.remove('dim');clearTimeout(hideT);if(activeCall?.mode==='video')hideT=setTimeout(()=>d.classList.add('dim'),4000);}
+  function floatEmoji(e){const f=document.createElement('span');f.className='call-float';f.textContent=e;f.style.left=(20+Math.random()*60)+'%';$('#live-call-dialog').append(f);setTimeout(()=>f.remove(),2600);}
+  function dragPip(el,d){
+    let sx,sy,ox,oy,mv=false;el.style.touchAction='none';
+    el.onpointerdown=e=>{mv=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;el.setPointerCapture(e.pointerId);el.style.transition='none';};
+    el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;mv=true;el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';el.style.right='auto';el.style.bottom='auto';};
+    el.onpointerup=e=>{el.style.transition='.25s';const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;const L=r.left+r.width/2<W/2,T=r.top+r.height/2<H/2;el.style.left=L?'14px':(W-r.width-14)+'px';el.style.top=T?'96px':(H-r.height-130)+'px';};
+  }
   function callDialog(incoming=false){
     let d=$('#live-call-dialog');if(!d){d=document.createElement('dialog');d.id='live-call-dialog';document.body.append(d);}
-    d.innerHTML=`<h2>${incoming?'Incoming':'LOLAN'} ${esc(activeCall.mode)} call</h2><div class="rtc-stage"><video id="remote-video" autoplay playsinline></video><video id="local-video" autoplay playsinline muted></video></div><p id="rtc-status">${incoming?'Answer when you’re ready.':'Ringing…'}</p><div class="button-row">${incoming?'<button id="accept-call" class="primary-button">Answer</button>':''}<button id="mute-call" class="secondary-button">Mute</button>${activeCall.mode==='video'?'<button id="camera-call" class="secondary-button">Camera off</button>':''}<button id="end-call" class="call-end-button">${incoming?'Decline':'End call'}</button></div>`;
-    d.oncancel=e=>{e.preventDefault();safe(()=>endCall(incoming?'decline':'end'))();};
+    $('#call-mini')?.remove();t0=0;clearInterval(tick);const vid=activeCall.mode==='video',u=other();
+    d.className=(vid?'vid ':'aud ')+(incoming?'incoming':'');
+    const ctl=(id,ic,lb)=>`<div class="cc"><button id="${id}" class="cbtn" aria-label="${lb}">${icon(ic)}</button>${vid?'':`<span>${lb}</span>`}</div>`;
+    d.innerHTML=`<video id="remote-video" autoplay playsinline></video><div class="call-bg"></div>
+    <div class="call-top"><button id="call-min" class="ctop" aria-label="Minimize">${icon('back')}</button>${vid?`<div class="ctitle">${esc(u.name)} · <span id="call-timer-v"></span></div><button id="flip-call" class="ctop" aria-label="Flip camera">↻</button>`:`<span class="lpill"><i></i>LOLAN AUDIO</span><button id="call-add" class="ctop wide">+ Add</button><button id="call-chat" class="ctop" aria-label="Open chat">${icon('chats')}</button>`}</div>
+    ${vid?'<span class="hdpill">HD</span>':''}
+    <div class="call-center"><div class="rings"><i></i><i></i><i></i><i></i><div class="cav">${ctx.avatar(u)}</div></div><h2>${esc(u.name)}</h2><p id="call-timer" class="csub"></p><p id="rtc-status" class="cstat">${incoming?'':'Ringing…'}</p></div>
+    <video id="local-video" autoplay playsinline muted class="pip"></video>
+    ${vid?'':'<button id="start-room" class="room-pill">▶ Start Watch Room</button>'}
+    ${incoming?`<div class="dock inc"><div class="cc"><button id="end-call" class="cbtn end" aria-label="Decline">${icon('calls')}</button><span>Decline</span></div><div class="cc"><button id="accept-call" class="cbtn ok" aria-label="Accept">${icon('calls')}</button><span>Accept</span></div></div>`:`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}${ctl('speaker-call','speaker','Speaker')}${vid?ctl('fx-call','smile','Effects'):ctl('video-call','video','Video')}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`}
+    <div class="fx-strip" hidden>${['❤️','🔥','😂','👏','🎉'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>`;
+    ctx.paintAvatars?.();
+    d.oncancel=e=>{e.preventDefault();safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'))();};
     $('#end-call').onclick=safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'));
-    $('#mute-call').onclick=()=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);$('#mute-call').textContent=local?.getAudioTracks()[0]?.enabled?'Mute':'Unmute';};
-    if($('#camera-call'))$('#camera-call').onclick=()=>{local?.getVideoTracks().forEach(t=>t.enabled=!t.enabled);$('#camera-call').textContent=local?.getVideoTracks()[0]?.enabled?'Camera off':'Camera on';};
-    if(incoming)$('#accept-call').onclick=safe(async()=>{const b=$('#accept-call');b.disabled=true;try{await preparePeer();await callEvent('accept');activeCall.status='accepted';b.remove();$('#end-call').textContent='End call';}catch(e){b.disabled=false;throw e;}});
+    $('#call-min').onclick=showMini;
+    if($('#call-add'))$('#call-add').onclick=()=>toast('Group calls aren’t available yet.');
+    if($('#call-chat'))$('#call-chat').onclick=()=>{showMini();location.hash='#/chats';};
+    if($('#start-room'))$('#start-room').onclick=()=>{showMini();location.hash='#/movies';toast('Pick a title and tap Watch Together.');};
+    if($('#video-call'))$('#video-call').onclick=()=>toast('Switching to video mid-call isn’t supported yet. End and start a video call.');
+    $('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getAudioTracks()[0]?.enabled??true));};
+    if($('#speaker-call'))$('#speaker-call').onclick=async e=>{const r=$('#remote-video');try{if(r.setSinkId){const dv=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audiooutput');if(dv.length>1){const i=(Number(r.dataset.o||0)+1)%dv.length;await r.setSinkId(dv[i].deviceId);r.dataset.o=i;}}}catch{}e.currentTarget.classList.toggle('on');};
+    if($('#camera-call'))$('#camera-call').onclick=e=>{local?.getVideoTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getVideoTracks()[0]?.enabled??true));};
+    if($('#flip-call'))$('#flip-call').onclick=safe(async()=>{facing=facing==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});const nt=ns.getVideoTracks()[0];const old=local.getVideoTracks()[0];await pc?.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(nt);local.removeTrack(old);old.stop();local.addTrack(nt);$('#local-video').srcObject=local;});
+    if($('#fx-call'))$('#fx-call').onclick=()=>{const f=d.querySelector('.fx-strip');f.hidden=!f.hidden;};
+    d.querySelectorAll('.fx-strip button').forEach(b=>b.onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>floatEmoji(b.dataset.e),i*120);});
+    if(incoming)$('#accept-call').onclick=safe(async()=>{const b=$('#accept-call');b.disabled=true;try{await preparePeer();await callEvent('accept');activeCall.status='accepted';d.classList.remove('incoming');$('.dock').outerHTML=`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`;$('#end-call').onclick=safe(()=>endCall('end'));$('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on');};}catch(e){b.disabled=false;throw e;}});
+    d.onclick=e=>{if(vid&&!e.target.closest('button'))wake(d);};
+    tick=setInterval(()=>{callStatus(incoming);const v=$('#call-timer-v');if(v)v.textContent=t0?mmss(Date.now()-t0):'Calling…';},500);callStatus(incoming);
+    if(vid){dragPip($('#local-video'),d);wake(d);}
     if(!d.open)d.showModal();if(local)$('#local-video').srcObject=local;
   }
   async function callEvent(action,payload){if(!activeCall)return;return api(`/calls/${activeCall._id}/event`,{method:'POST',body:{action,payload}});}
@@ -580,7 +712,7 @@ function createFeatures(ctx) {
     const settings=await api('/ice');const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:activeCall.mode==='video'});
     if(!activeCall||activeCall._id!==callId){stream.getTracks().forEach(t=>t.stop());return;}local=stream;pc=new RTCPeerConnection(settings);const current=pc;
     local.getTracks().forEach(t=>pc.addTrack(t,local));if($('#local-video'))$('#local-video').srcObject=local;
-    pc.ontrack=e=>{if($('#remote-video')){$('#remote-video').srcObject=e.streams[0];$('#remote-video').play().catch(()=>toast('Press play to hear the call.'));$('#remote-video').controls=true;}};
+    pc.ontrack=e=>{if($('#remote-video')){$('#remote-video').srcObject=e.streams[0];$('#remote-video').play().catch(()=>toast('Press play to hear the call.'));}};
     pc.onicecandidate=e=>{if(e.candidate)callEvent('ice',e.candidate.toJSON()).catch(()=>{});};
     pc.onconnectionstatechange=()=>{if($('#rtc-status'))$('#rtc-status').textContent=current.connectionState==='connected'?'Connected':current.connectionState==='failed'?'Connection failed. End the call and try again.':current.connectionState;};
   }
@@ -589,7 +721,7 @@ function createFeatures(ctx) {
     if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser cannot make calls.');
     await api('/ice');activeCall=(await api('/calls',{method:'POST',body:{chatId,mode}})).call;callDialog();timer=setTimeout(()=>safe(()=>endCall())(),65000);
   }
-  function closeCall(){clearTimeout(timer);pc?.close();pc=null;local?.getTracks().forEach(t=>t.stop());local=null;ice=[];activeCall=null;$('#live-call-dialog')?.close();}
+  function closeCall(){clearTimeout(timer);pc?.close();pc=null;local?.getTracks().forEach(t=>t.stop());local=null;ice=[];activeCall=null;clearInterval(tick);clearTimeout(hideT);t0=0;$('#call-mini')?.remove();$('#live-call-dialog')?.close();}
   async function endCall(action='end'){try{await callEvent(action);}finally{closeCall();}}
   async function event(data){
     if(data.type==='presence.changed' && $('#peer-presence')?.dataset.user===data.userId)$('#peer-presence').textContent=data.online?'Online':'Offline';
@@ -626,12 +758,8 @@ function createFeatures(ctx) {
     $('#watch-save').onclick=()=>{try{const k=`lolan.watchlist.${s.self.id}`,list=JSON.parse(localStorage.getItem(k)||'[]');const exists=list.some(x=>x.id===item.id&&x.media_type===item.media_type);localStorage.setItem(k,JSON.stringify(exists?list.filter(x=>x.id!==item.id||x.media_type!==item.media_type):[item,...list].slice(0,200)));toast(exists?'Removed from watchlist.':'Added to watchlist.');}catch{toast('Watchlist storage unavailable.');}};
     $('#watch-trailer').onclick=safe(async()=>{const videos=await tmdb(`/${type}/${item.id}/videos`);const v=videos.results.find(x=>x.site==='YouTube'&&x.type==='Trailer');if(!v)throw new Error('No trailer available.');modal('Trailer',`<iframe class="movie-frame" src="https://www.youtube.com/embed/${encodeURIComponent(v.key)}" title="Trailer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`);});
   }
-  function embed(m,source){const p=m.type==='tv'?`${m.id}/${m.season}/${m.episode}`:`${m.id}`;
-    if(source==='videasy')return `${(config.VIDEASY_BASE||'https://videasy.xyz').replace(/\/+$/,'')}/${m.type==='tv'?'tv':'movie'}/${p}`;
-    if(source==='multiembed')return `https://multiembed.mov/?video_id=${m.id}&tmdb=1${m.type==='tv'?`&s=${m.season}&e=${m.episode}`:''}`;
-    return `https://vidsrc.sbs/embed/${m.type==='tv'?'tv':'movie'}/${p}`;
-  }
-  function player(movie){const d=modal(movie.title,`<iframe id="movie-frame" class="movie-frame" title="Movie player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="button-row"><label>Stream <select id="stream-source"><option value="videasy">Videasy</option><option value="vidsrc">VidSrc</option><option value="multiembed">MultiEmbed</option></select></label><button id="player-full" class="secondary-button">Fullscreen</button></div>`);d.classList.add('wide-dialog');$('#movie-frame').src=embed(movie,'videasy');$('#stream-source').onchange=e=>$('#movie-frame').src=embed(movie,e.target.value);$('#player-full').onclick=safe(async()=>{await $('#movie-frame').requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}});d.addEventListener('close',()=>{d.querySelectorAll('iframe').forEach(f=>f.remove());d.classList.remove('wide-dialog');},{once:true});}
+  function embed(m){return `https://vidsrc.mov/embed/${m.type==='tv'?`tv/${m.id}/${m.season}/${m.episode}`:`movie/${m.id}`}`;}
+  function player(movie){const d=modal(movie.title,`<iframe id="movie-frame" class="movie-frame" title="Movie player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="button-row"><button id="player-full" class="secondary-button">Fullscreen</button></div>`);d.classList.add('wide-dialog');$('#movie-frame').src=embed(movie);$('#player-full').onclick=safe(async()=>{await $('#movie-frame').requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}});d.addEventListener('close',()=>{d.querySelectorAll('iframe').forEach(f=>f.remove());d.classList.remove('wide-dialog');},{once:true});}
   async function room(token){roomToken=token;const result=await api(`/rooms/${encodeURIComponent(token)}/join`,{method:'POST'});const root=$('#section-view');root.innerHTML=`<div class="feature-page"><header class="feature-header"><div><h1>${esc(result.room.movie.title)}</h1><p>Watch room · <span id="room-members"></span></p></div><button id="leave-room" class="secondary-button">Leave</button></header><div class="button-row"><button id="room-play" class="primary-button">Open player</button><button id="room-share" class="secondary-button">Share invite</button><button id="room-whatsapp" class="secondary-button">WhatsApp</button><button id="room-contact" class="secondary-button">Invite contact</button></div><p class="form-hint">Room chat is live. This embedded player uses individual playback controls; automatic playback synchronization is unavailable.</p><div id="room-log" class="room-log"></div><form id="room-form" class="search-box"><input name="text" required maxlength="2000" placeholder="Chat with your room" aria-label="Room message"><button>Send</button></form></div>`;
     $('#room-play').onclick=()=>player(result.room.movie);const url=`${location.origin}${location.pathname.replace(/index\.html$/,'')}#/lolan-cinema/${token}`;
     $('#room-whatsapp').onclick=()=>window.open(`https://wa.me/?text=${encodeURIComponent('Join my LOLAN watch room: '+url)}`,'_blank','noopener');
@@ -662,7 +790,7 @@ function createFeatures(ctx) {
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-const paths = {
+const paths = {speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   chats: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-1 2V11.5A8.5 8.5 0 0 1 11.5 3h1a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M8 10h8M8 14h5"/>',
   movies: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',
@@ -1294,5 +1422,34 @@ if (location.protocol === 'file:') {
 }
 
   </script>
+<script>
+(function(){
+var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+var fab=document.createElement('button');fab.id='fab';fab.setAttribute('aria-label','New chat');fab.textContent='+';
+fab.onclick=function(){var b=document.getElementById('contacts-button');b&&b.click()};
+document.body.appendChild(fab);
+var fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
+var RULES=[[/happy birthday|congrats/i,['🎉','🥳','🎊']],[/love you/i,['❤️','💜','💖']],[/good morning/i,['☀️','🌼']],[/\bfire\b|🔥/i,['🔥']],[/\blol\b|😂/i,['😂','🤣']],[/🎉|🥳/,['🎉','🥳']],[/❤️/,['❤️']],[/☀️/,['☀️']]];
+function burst(set){var n=22;document.body.classList.add('fx-glow');setTimeout(function(){document.body.classList.remove('fx-glow')},2400);
+for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=set[i%set.length];s.style.cssText='left:'+Math.random()*100+'%;--x:'+(Math.random()*120-60)+'px;--d:'+(2+Math.random()*1.6)+'s';fx.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),4000)}}
+var lastKey='';
+new MutationObserver(function(){if(ls('lolan.fx')==='off')return;
+var all=document.querySelectorAll('.message-log .message:not(.message-deleted)');if(!all.length){lastKey='';return}
+var last=all[all.length-1],key=all.length+'|'+last.textContent;if(key===lastKey)return;
+var first=lastKey==='';lastKey=key;if(first)return;
+var t=last.textContent;for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){burst(RULES[i][1]);break}
+}).observe(document.body,{childList:true,subtree:true});
+// Settings: opening theme + screen effects
+var THEMES=[['obsidian','Obsidian Pulse'],['cinema','Midnight Cinema'],['aurora','Aurora Lounge']];
+new MutationObserver(function(){var d=document.getElementById('settings-dialog');
+if(!d||!d.open||d.querySelector('.theme-pills'))return;
+var cur=ls('lolan.openTheme')||'obsidian',on=ls('lolan.fx')!=='off';
+var box=document.createElement('div');box.innerHTML='<div class="setting-row" style="display:block"><strong>Opening theme</strong><div class="theme-pills">'+THEMES.map(function(t){return '<button type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'">'+t[1]+'</button>'}).join('')+'</div></div><div class="setting-row"><div><strong>Chat Screen Effects</strong><p>Reactive emoji animations</p></div><input id="fx-toggle" type="checkbox" aria-label="Chat Screen Effects"'+(on?' checked':'')+'></div>';
+while(box.firstChild)d.appendChild(box.firstChild);
+d.querySelectorAll('.theme-pills button').forEach(function(b){b.onclick=function(){ls('lolan.openTheme',b.dataset.t);d.querySelectorAll('.theme-pills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checked?'on':'off')};
+}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+})();
+</script>
 </body>
 </html>
