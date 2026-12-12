@@ -8,26 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>LOLAN</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M22 17v30h24' fill='none' stroke='white' stroke-width='7' Additional Requirement — Full-Screen Audio & Video Call UI (Matching LOLAN Design System):
-Use the exact same #09090B obsidian, #141417 frosted glass, and #6366F1 electric indigo design system for all call screens (full-screen pages, never small popup cards):
-
-1. Active Audio Call Screen:
-- Top bar: Minimize chevron button (collapses call into a sleek floating top bar so the user can still browse Chats), centered "LOLAN AUDIO" status pill with green/indigo dot, "+ Add" participant button, and quick "Open Chat" icon.
-- Center: Large circular contact avatar with animated concentric pulsing indigo sound-wave rings (reacting gently to voice/ringing state), bold contact name, and live call timer + "HD Voice" badge (or "Calling..." / "Ringing..." state).
-- Quick LOLAN Action: Subtle "Start Watch Room" pill above the dock so callers can jump straight into watching a movie together.
-- Bottom frosted control dock (#141417 with 1px #27272A border & backdrop blur): 4 circular buttons with clear labels — Mute Mic (with active toggle state), Speaker, Switch to Video, and a glowing red End Call button.
-
-2. Active Video Call Screen:
-- Full-screen remote video feed filling the viewport cleanly (with smooth dark avatar fallback if the remote camera is off).
-- Floating frosted top pill: Minimize button, contact name + live call timer, and Flip Camera icon, plus a small "HD" quality pill below.
-- Picture-in-Picture (PiP) self-view: Rounded vertical thumbnail in the top-right corner with a subtle #6366F1 border (tappable/draggable to snap between corners).
-- Bottom frosted glass control dock: 5 circular buttons — Mute Mic, Toggle Camera, Speaker, Quick Emoji/Screen Effects (sending floating reactions like ❤️ 🔥 😂 over the video), and glowing red End Call button.
-- Auto-hide or dim controls gently after inactivity on video calls, and tap anywhere to bring them back.
-
-3. Incoming Call & Minimized Call Bar:
-- Incoming Call: Full-screen blurred dark overlay with pulsing indigo avatar rings, caller name, "Incoming Audio / Video Call", and swipe/tap Accept (indigo/green) & Decline (red) buttons.
-- Minimized Call Bar: When the user taps Minimize during a call, show a slim glowing indigo pill bar at the top of the app (`Sarah Jenkins · 04:28 · Tap to return`) with a quick Mute & End button.
--linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M22 17v30h24' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <style>
 :root{color-scheme:dark;--bg:#0b0c0e;--panel:#101113;--surface:#1a1c1f;--selected:#202226;--line:#27292e;--text:#f5f5f6;--muted:#9a9da5;--quiet:#747983;--radius:12px;--rail:96px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;font-size:16px}
@@ -335,7 +316,147 @@ input[type=file]::file-selector-button{margin-right:12px;padding:10px 18px;borde
 .mini-main{flex:1;min-height:44px;text-align:left;padding:0 14px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}.mini-main i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite;flex:none}
 .mini-b{width:44px;height:44px;border-radius:50%;background:#09090B55;color:#fff;display:grid;place-items:center}.mini-b.end{background:#EF4444}.mini-b.end svg{transform:rotate(135deg)}.mini-b svg{width:20px;height:20px}#call-mini.muted #mini-mute{background:#fff;color:#09090B}
 </style>
-<body>
+<style id="lolan-v3">
+:root{--bg:#09090B;--panel:#141417;--surface:#141417;--selected:#1F1F23;--line:#27272A;--text:#FAFAFA;--muted:#A1A1AA;--quiet:#A1A1AA;--ac:#6366F1;--ok:#22C55E;--bad:#EF4444}
+@keyframes l3sh{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes l3in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.skeleton,.connection-state:empty{background:linear-gradient(90deg,#141417 25%,#1F1F23 50%,#141417 75%);background-size:200% 100%;animation:l3sh 1.4s infinite;border-radius:12px;min-height:14px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:9999px;background:#27272A;position:relative;flex:none;cursor:pointer;transition:background .2s;border:0}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+input[type=checkbox]:checked{background:var(--ac);box-shadow:0 0 12px #6366F166}
+input[type=checkbox]:checked::after{transform:translateX(18px)}
+input[type=file]{width:100%;padding:22px 12px;border:1.5px dashed #3F3F46;border-radius:14px;background:#141417;color:var(--muted);text-align:center;cursor:pointer}
+input[type=file]::file-selector-button{margin-right:10px;padding:10px 16px;border:0;border-radius:9999px;background:var(--ac);color:#fff;font-weight:600}
+.toast{background:#141417ee;border:1px solid var(--line);border-radius:9999px;color:var(--text);box-shadow:0 8px 30px #000a;padding:12px 20px}
+@media(max-width:740px){
+body{background:var(--bg)}
+.sidebar-brand .brand{letter-spacing:0;font-size:20px;font-weight:700}
+.brand-mark{background:var(--ac);color:#fff;border-radius:10px;border:0;box-shadow:0 0 18px #6366F155}
+.search-box{background:#141417;border:1px solid var(--line);border-radius:14px;min-height:48px}
+.filters{display:flex;gap:8px;padding:0 18px;overflow-x:auto}
+.filters button{min-height:44px;padding:0 18px;border-radius:9999px;background:#141417;border:1px solid var(--line);color:var(--text)}
+.filters button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 0 16px #6366F155}
+.chat-row{min-height:64px;border-radius:0;border-bottom:1px solid #1b1b1f}
+.unread-badge{background:var(--ac);color:#fff;border-radius:9999px;min-width:22px}
+.floating-nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(20,20,23,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:0;border-top:1px solid var(--line);border-radius:0;z-index:50}
+.nav-item{flex:1;min-height:52px;color:var(--muted);background:none!important;position:relative}
+.nav-item[aria-current=page]{color:var(--ac)}
+.nav-item[aria-current=page]::after{content:"";position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}
+body.l3-sub .floating-nav{display:none}
+.bubble{border-radius:18px}
+.message.mine .bubble,.message.own .bubble,.message[data-mine=true] .bubble{background:var(--ac);color:#fff}
+.composer{background:#09090B;border-top:1px solid var(--line)}
+dialog{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));animation:l3in .22s ease-out}
+dialog::backdrop{background:var(--bg)}
+dialog#message-dialog{inset:auto 0 0 0;height:auto;max-height:70dvh;border-radius:20px 20px 0 0;border-top:1px solid var(--line);background:#141417}
+.dialog-heading{position:sticky;top:0;background:var(--bg);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.dialog-heading h2{font-size:18px;margin:0}
+.setting-row{background:#141417;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px}
+.primary-button{background:var(--ac);border-radius:12px;min-height:48px;box-shadow:0 0 18px #6366F144}
+#settings-dialog [id*=logout],#settings-dialog .danger{background:#EF44441a;border:1px solid #EF444455;color:var(--bad);border-radius:14px;min-height:52px}
+.feature-page{animation:l3in .22s ease-out}
+}
+</style>
+<style id="lolan-v3b">
+.l3-sig{display:block!important;overflow-y:auto;padding:0 16px 96px;scroll-snap-type:none!important}
+.l3-my{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin:8px 0 18px;background:#141417;border:1px solid #27272A;border-radius:16px;color:#FAFAFA;text-align:left;position:relative;min-height:72px}
+.l3-my .avatar,.l3-row .avatar{width:52px;height:52px;flex:none}
+.l3-plus{position:absolute;left:52px;top:50px;width:22px;height:22px;border-radius:50%;background:#6366F1;display:grid;place-items:center;font-style:normal;font-size:16px;border:2px solid #141417}
+.l3-my div,.l3-row div{flex:1;display:flex;flex-direction:column;gap:2px}.l3-my span,.l3-row div span{color:#A1A1AA;font-size:14px}.l3-my b{color:#A1A1AA;font-size:22px}
+.l3-h{margin:0 0 6px;color:#A1A1AA;font-size:15px;font-weight:500}
+.l3-row{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;background:none;border:0;border-bottom:1px solid #1b1b1f;color:#FAFAFA;text-align:left;min-height:76px}
+.l3-ring{padding:3px;border-radius:50%;border:2px solid #6366F1;box-shadow:0 0 12px #6366F188;display:grid}
+.l3-pill{font-style:normal;font-size:13px;padding:6px 12px;border-radius:9999px;background:#6366F126;border:1px solid #6366F155;color:#A5A8FF}
+.l3-empty{color:#A1A1AA;text-align:center;padding:32px 8px}
+.l3-view{position:fixed;inset:0;z-index:300;background:#09090B;display:flex;flex-direction:column;animation:l3in .2s ease-out}
+.l3-bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:3}
+.l3-bars i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden;position:relative}
+.l3-bars i.done{background:#fff}.l3-bars i.cur::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:l3bar 5.5s linear forwards}
+@keyframes l3bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.l3-view:active .l3-bars i.cur::after{animation-play-state:paused}
+.l3-vh{display:flex;align-items:center;gap:10px;padding:10px 12px;position:relative;z-index:3}
+.l3-vh .avatar{width:40px;height:40px}.l3-vh div{display:flex;flex-direction:column}.l3-vh span{font-size:13px;color:#ffffffb3}.l3-sp{flex:1}
+.l3-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:18px}
+.l3-stage{position:absolute;inset:0;z-index:1;display:flex}.l3-stage .signal-slide{width:100%;height:100%;flex:1}
+.l3-zl,.l3-zr{position:absolute;top:120px;bottom:130px;width:35%;z-index:2}.l3-zl{left:0}.l3-zr{right:0}
+.l3-vf{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.l3-emo{display:flex;gap:10px}.l3-emo button{width:52px;height:44px;border-radius:9999px;border:0;background:#ffffff26;font-size:20px;color:#fff}
+.l3-reply{padding:14px 18px;border-radius:9999px;background:#ffffff26;color:#ffffffb3}.l3-views{color:#fff;background:#00000066;padding:10px 16px;border-radius:9999px;align-self:flex-start}
+</style><style id="lolan-v3c">
+.l3-calls{padding-bottom:140px}.l3-ch{display:flex;align-items:center;gap:8px;padding:calc(20px + env(safe-area-inset-top)) 16px 12px}.l3-ch h1{flex:1;margin:0;font-size:34px}
+.l3-link{background:none;border:0;color:#6366F1;font-size:17px;min-height:44px;min-width:44px;display:grid;place-items:center}
+.l3-seg{display:flex;margin:0 16px 8px;padding:4px;background:#141417;border:1px solid #27272A;border-radius:9999px}.l3-seg button{flex:1;min-height:44px;border:0;border-radius:9999px;background:none;color:#A1A1AA;font-weight:600}.l3-seg .on{background:#6366F1;color:#fff;box-shadow:0 0 16px #6366F155}
+.l3-lab{margin:16px 16px 8px;color:#A1A1AA;font-size:13px;letter-spacing:.06em}
+.l3-quick{display:flex;gap:14px;overflow-x:auto;padding:0 16px}.l3-quick button{background:none;border:0;color:#FAFAFA;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}.l3-quick .avatar{width:56px;height:56px}
+.l3-crow{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:68px;position:relative;overflow:hidden;transition:transform .2s}.l3-crow.sel{background:#1F1F23}.l3-crow>div{flex:1;min-width:0;display:flex;flex-direction:column}.l3-crow .avatar{width:48px;height:48px;flex:none}
+.l3-crow span.bad{color:#EF4444}.l3-crow span.ok{color:#22C55E}.l3-crow>div span{font-size:14px;color:#A1A1AA}
+.l3-ic{width:44px;height:44px;background:none;border:0;color:#A1A1AA}
+.l3-chk{width:24px;height:24px;border-radius:50%;border:2px solid #3F3F46;flex:none}.l3-crow.sel .l3-chk{background:#6366F1;border-color:#6366F1;box-shadow:inset 0 0 0 4px #1F1F23}
+.l3-swdel{position:absolute;right:-90px;top:0;bottom:0;width:90px;border:0;background:#EF4444;color:#fff;font-weight:600}.l3-crow.sw{transform:translateX(-90px)}
+.l3-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#141417;border:1px solid #27272A;border-radius:16px}
+.l3-bar span{flex:1;font-weight:600}.l3-bar i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6366F1;margin-right:8px}
+.l3-bar button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #27272A;background:#1F1F23;color:#A1A1AA}.l3-bar .l3-d{background:#EF44441f;border-color:#EF444466;color:#EF4444}.l3-bar button:disabled{opacity:.4}
+.l3-sheet{position:fixed;inset:0;z-index:400;background:#000a;display:flex;align-items:flex-end}.l3-sheet>div{width:100%;background:#141417;border-top:1px solid #27272A;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:l3in .2s}.l3-sheet p{text-align:center;margin:0 0 6px}
+.l3-sheet button{min-height:48px;border-radius:12px;border:0;background:#1F1F23;color:#FAFAFA}.l3-sheet .l3-del{background:#EF4444;color:#fff;font-weight:600}
+</style><style id="lolan-v3d">
+#live-call-dialog{padding:0!important;background:#09090B}
+.l3-mv{padding-bottom:24px}.l3-mh{display:flex;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px 8px}.l3-mh h1{flex:1;margin:0;font-size:26px}
+.l3-msearch{margin:0 16px 8px}.l3-msearch input{width:100%;min-height:48px;padding:0 16px;background:#141417;border:1px solid #27272A;border-radius:14px;color:#FAFAFA}
+.l3-hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;width:calc(100% - 32px);margin:8px 16px 4px;min-height:230px;padding:16px;border:1px solid #27272A;border-radius:16px;background-size:cover;background-position:center;color:#FAFAFA;text-align:left}
+.l3-hero em{font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:#6366F1;margin-bottom:auto}.l3-hero strong{font-size:26px}.l3-hero span{color:#A1A1AA}
+.l3-hero b{margin-top:8px;padding:12px 20px;border-radius:9999px;background:#6366F1;box-shadow:0 0 18px #6366F177}
+.l3-sh h2{margin:20px 16px 10px;font-size:19px}.l3-rail{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scroll-snap-type:x proximity}
+.l3-pc{flex:none;width:128px;background:#141417;border:1px solid #27272A;border-radius:14px;overflow:hidden;color:#FAFAFA;text-align:left;display:flex;flex-direction:column;scroll-snap-align:start}
+.l3-pc img,.l3-pc .poster-blank{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}.l3-pc strong{font-size:13px;padding:8px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l3-pc small{color:#A1A1AA;padding:2px 8px 8px}
+.l3-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 16px}.l3-grid .l3-pc{width:auto}
+</style><style id="lolan-v3e">
+#profile-dialog .profile-content-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:16px}
+#profile-dialog .profile-content-wrap .avatar{width:104px;height:104px;font-size:36px;border:3px solid #6366F1;box-shadow:0 0 22px #6366F155}
+.l3-avwrap{position:relative;display:grid;cursor:pointer}.l3-cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;background:#6366F1;border:3px solid #09090B;display:grid;place-items:center;font-style:normal;font-size:15px}
+#profile-edit{background:#141417;border:1px solid #27272A;border-radius:16px;padding:16px}
+#profile-edit input:not([type=file]),#profile-edit textarea{background:#09090B;border:1px solid #27272A;border-radius:12px;min-height:48px;padding:12px;color:#FAFAFA;width:100%}
+#profile-dialog .button-row{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#profile-settings{min-height:52px;background:#141417;border:1px solid #27272A;border-radius:14px;color:#FAFAFA;text-align:left;padding:0 16px}
+#profile-logout{min-height:52px;background:#EF44441a;border:1px solid #EF444455;border-radius:14px;color:#EF4444;font-weight:600}
+#profile-message{min-height:52px}#profile-contact{min-height:52px;border-radius:12px}
+.l3-enc{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;background:#141417;border:1px solid #27272A;border-radius:14px}.l3-enc div{display:flex;flex-direction:column}.l3-enc small{color:#A1A1AA}
+</style><style id="lolan-v3f">
+.l3-room{display:flex;flex-direction:column;height:100dvh;background:#09090B}
+.l3-rh{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}.l3-rh>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.l3-rh strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l3-watch{align-self:flex-start;font-size:12px;color:#A1A1AA;padding:2px 10px;border-radius:9999px;background:#141417;border:1px solid #27272A}
+.l3-x2{width:44px;height:44px;border-radius:50%;border:1px solid #27272A;background:#141417;color:#FAFAFA}
+.l3-inv{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#6366F1;color:#fff;font-weight:600;box-shadow:0 0 16px #6366F155}
+.l3-stagev{position:relative;width:100%;aspect-ratio:16/9;background:#000}.l3-stagev iframe{width:100%;height:100%;border:0}
+.l3-live{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#000a;border:1px solid #ffffff55;pointer-events:none}
+.l3-rt{margin:8px 16px 4px;font-size:16px}.l3-log{flex:1;overflow-y:auto;padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.l3-msg{display:flex;gap:10px;align-items:flex-start}.l3-msg>i{flex:none;width:34px;height:34px;border-radius:50%;background:#27272A;display:grid;place-items:center;font-style:normal;font-weight:600}
+.l3-msg>div{background:#141417;border:1px solid #27272A;border-radius:14px;padding:8px 12px;max-width:80%;word-break:break-word}.l3-msg b{display:block;color:#A5A8FF;font-size:13px}
+.l3-burst{position:absolute;right:16px;bottom:130px;width:48px;height:0;pointer-events:none}.l3-burst span{position:absolute;bottom:0;font-size:26px;animation:l3up 1.8s ease-out forwards}@keyframes l3up{to{transform:translateY(-200px);opacity:0}}
+.l3-react{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid #27272A}.l3-react button{flex:none;min-width:44px;min-height:40px;border-radius:9999px;background:#141417;border:1px solid #27272A;font-size:18px}
+.l3-rf{display:flex;gap:8px;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}.l3-rf input{flex:1;min-height:48px;padding:0 16px;border-radius:14px;background:#141417;border:1px solid #27272A;color:#FAFAFA}.l3-send{width:48px;border:0;border-radius:12px;background:#6366F1;color:#fff}
+.l3-md{height:200px;margin:-16px -16px 8px;background-size:cover;background-position:center}.l3-pills{display:flex;gap:8px;margin-bottom:10px}.l3-pills span{padding:5px 12px;border-radius:9999px;background:#141417;border:1px solid #27272A;font-size:13px}
+</style><style id="lolan-v3g">
+#l3-live{position:relative;margin:0 16px 8px}.l3-lr{display:flex;align-items:center;gap:12px;width:100%;padding:12px;background:#141417;border:1px solid #6366F1;border-radius:16px;box-shadow:0 0 18px #6366F144;color:#FAFAFA;text-align:left}
+.l3-stack{display:flex}.l3-stack .avatar{width:40px;height:40px}.l3-stack .avatar+.avatar{margin-left:-12px;border:2px solid #141417}
+.l3-lr>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}.l3-lr>div span{color:#A1A1AA;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l3-lr em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#6366F133;border:1px solid #6366F1;color:#A5A8FF}
+.l3-lr img{width:38px;height:54px;object-fit:cover;border-radius:8px}.l3-lr b{color:#A1A1AA;font-size:22px}
+.l3-lx{position:absolute;top:-8px;right:-6px;width:28px;height:28px;border-radius:50%;border:1px solid #27272A;background:#09090B;color:#A1A1AA}
+.l3-emo .on{background:#6366F1}.l3-rform{display:flex;gap:8px}.l3-rform input{flex:1;min-height:48px;padding:0 18px;border-radius:9999px;border:0;background:#ffffff26;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.l3-rform input::placeholder{color:#ffffffb3}.l3-rform button{width:48px;border:0;border-radius:50%;background:#6366F1;color:#fff}
+</style><style id="lolan-v3h">
+.l3-moods{display:flex;flex-wrap:wrap;gap:8px}.l3-moods button{min-height:44px;padding:0 16px;border-radius:9999px;background:#141417;border:1px solid #27272A;color:#FAFAFA}.l3-moods button.on{background:#6366F1;border-color:#6366F1;box-shadow:0 0 14px #6366F155}
+.l3-bgs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px}.l3-bgs button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid transparent}.l3-bgs button.on{border-color:#fff;box-shadow:0 0 12px #6366F188}
+.l3-drop{display:block;padding:18px;border:1.5px dashed #3F3F46;border-radius:14px;text-align:center;color:#A1A1AA}.l3-drop input{margin-top:10px}
+</style><style id="lolan-v3i">
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+#fx-glow{position:fixed;inset:0;pointer-events:none;z-index:9997;opacity:0;background:radial-gradient(circle at 50% 60%,var(--g,#6366F1)55,transparent 65%)}
+#fx-glow.on{animation:fxg 2.4s ease-out}@keyframes fxg{0%{opacity:0}25%{opacity:.55}100%{opacity:0}}
+.l3-card{background:#141417;border:1px solid #27272A;border-radius:16px;padding:14px;margin-top:14px}.l3-cardh{display:flex;justify-content:space-between;margin-bottom:10px}.l3-cardh span{color:#A5A8FF}
+.l3-media{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.l3-media small{grid-column:1/-1;color:#A1A1AA}
+.l3-tile{aspect-ratio:1;border-radius:12px;background:#1F1F23;display:grid;place-items:center;font-size:26px;overflow:hidden;text-decoration:none}.l3-tile img{width:100%;height:100%;object-fit:cover}
+#l3-contact-extra .setting-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.l3-danger{width:100%;min-height:52px;margin-top:14px;background:#EF44441a;border:1px solid #EF444455;border-radius:14px;color:#EF4444;font-weight:600}
+</style><body>
 <div id="lolan-splash" role="status" aria-label="Opening LOLAN" data-theme="obsidian">
   <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><div class="sp-mark">L</div></div>
   <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
@@ -439,7 +560,7 @@ async function createAuth(config) {
     const idToken = await token();
     if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
     const controller = new AbortController(); pending.add(controller);
-    const timeout = setTimeout(() => controller.abort(), 60000); // Allows a Render cold start.
+    const timeout = setTimeout(() => controller.abort(), options.binaryBody ? 240000 : 60000); // Allows a Render cold start.
     let response;
     try {
       const headers = new Headers({ Authorization: `Bearer ${idToken}` });
@@ -542,8 +663,43 @@ function createFeatures(ctx) {
       b.disabled=true;try{const blob=await api(`/uploads/${b.dataset.download}?download=1`,{blob:true});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=b.dataset.name||'download';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}finally{b.disabled=false;}
     }));
   }
+  async function shrinkImage(file){
+    try{
+      const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+      const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+      if(sc===1&&file.size<1.2*1048576){bmp.close?.();return file;}
+      const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+      let blob=null;for(let q=.82;q>.4;q-=.1){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(blob&&blob.size<2*1048576)break;}
+      if(!blob||blob.size>=file.size)return file;
+      return new File([blob],(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'});
+    }catch{return file;}
+  }
+  async function shrinkVideo(file){
+    const probe=document.createElement('video');
+    if(!probe.captureStream||!window.MediaRecorder||!window.AudioContext)return file;
+    let url='',ac=null;
+    try{
+      const v=document.createElement('video');v.playsInline=true;v.preload='auto';url=URL.createObjectURL(file);v.src=url;
+      await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=no;});
+      if(!isFinite(v.duration)||v.duration>240)return file;
+      ac=new AudioContext();const src=ac.createMediaElementSource(v);const dest=ac.createMediaStreamDestination();src.connect(dest);
+      const cap=v.captureStream();const stream=new MediaStream([...cap.getVideoTracks(),...dest.stream.getAudioTracks()]);
+      const type=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)return file;
+      const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:1200000,audioBitsPerSecond:64000});const chunks=[];
+      rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      const done=new Promise(r=>{rec.onstop=r;});
+      const tick=setInterval(()=>toast(`Compressing video… ${Math.min(99,Math.round(v.currentTime/v.duration*100))}%`),1500);
+      v.onended=()=>rec.stop();rec.start(1000);await v.play();await done;clearInterval(tick);
+      const base=type.split(';')[0];const blob=new Blob(chunks,{type:base});
+      if(!blob.size||blob.size>=file.size)return file;
+      return new File([blob],(file.name||'video').replace(/\.\w+$/,'')+(base==='video/mp4'?'.mp4':'.webm'),{type:base});
+    }catch{return file;}
+    finally{if(url)URL.revokeObjectURL(url);ac?.close?.();}
+  }
   async function upload(file){
-    if(!file||file.size>10*1024*1024||!file.size)throw new Error('Choose a file between 1 byte and 10 MB.');
+    const cap=/^image\//.test(file?.type||'')?40:/^video\//.test(file?.type||'')?60:10;if(!file||!file.size||file.size>cap*1048576)throw new Error(`Choose a file up to ${cap} MB.`);
+    if(/^image\/(jpeg|png|webp)$/.test(file.type))file=await shrinkImage(file);else if(/^video\//.test(file.type)&&file.size>10*1048576)file=await shrinkVideo(file);
     toast('Uploading…');const blob=new Blob([file],{type:'application/octet-stream'});
     return (await api(`/uploads?name=${encodeURIComponent(file.name||'voice-note.webm')}&mime=${encodeURIComponent(file.type||'application/octet-stream')}`,{method:'POST',binaryBody:blob})).attachment;
   }
@@ -576,6 +732,8 @@ function createFeatures(ctx) {
     const el=document.createElement('span');el.id='peer-presence';el.dataset.user=user.id;el.className='presence-label';$('.conversation-person').append(el);presence();
   }
   const SIGNAL_THEMES=[['#2b1055','#7597de'],['#0f2027','#2c5364'],['#41295a','#2f0743'],['#42275a','#734b6d'],['#134e5e','#71b280'],['#3a1c71','#d76d77'],['#232526','#414345'],['#1d2b64','#f8cdda'],['#0b486b','#f56217'],['#4b134f','#c94b4b']];
+  function bgFor(a){const m=/^g(\d+)$/.exec(a.bg||'');const t=m&&SIGNAL_THEMES[+m[1]];return t?`linear-gradient(155deg,${t[0]},${t[1]})`:themeFor(a.id);}
+  const MOOD_LABEL={'watch-night':'🎬 Watch Night',gaming:'🎮 Gaming',chill:'😌 Chill',music:'🎧 Music',food:'🍕 Food',hype:'🔥 Hype'};
   function themeFor(id){let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const t=SIGNAL_THEMES[h%SIGNAL_THEMES.length];return `linear-gradient(155deg,${t[0]},${t[1]})`;}
   function wordsSize(text){const n=String(text||'').length;return n<=40?'xl':n<=120?'lg':n<=280?'md':'sm';}
   function hoursLeft(a){return Math.max(1,Math.ceil((new Date(a.expiresAt)-Date.now())/3600000));}
@@ -583,873 +741,8 @@ function createFeatures(ctx) {
     const media=mediaMarkup(a);const hasMedia=Boolean(media&&String(media).trim());
     const meta=`<div class="signal-slide-meta"><span>${hoursLeft(a)}h left</span>${mine?`<button class="text-button signal-delete" data-delete-signal="${esc(a.id)}">Delete</button>`:''}</div>`;
     if(hasMedia)return `<article class="signal-slide media" data-expiry="${esc(a.expiresAt)}"><div class="signal-media">${media}</div>${a.text?`<p class="signal-caption">${linkify(a.text)}</p>`:''}${meta}</article>`;
-    return `<article class="signal-slide words" data-expiry="${esc(a.expiresAt)}" style="background:${themeFor(a.id)}"><div class="words-body"><p class="words-text words-${wordsSize(a.text)}">${linkify(a.text)}</p></div>${meta}</article>`;
+    return `<article class="signal-slide words" data-expiry="${esc(a.expiresAt)}" style="background:${bgFor(a)}"><div class="words-body"><p class="words-text words-${wordsSize(a.text)}">${linkify(a.text)}</p></div>${meta}</article>`;
   }
   async function signals(){
     const root=$('#section-view');
-    root.innerHTML=`<div class="signals-page"><header class="signals-top"><div><h1>Signals</h1><p>Small moments. Here for 24 hours.</p></div><button id="new-signal" class="primary-button">Share a Signal</button></header><div id="signal-feed" class="signal-pager" tabindex="0" aria-label="Signals: swipe up or down for people, left or right for their posts"><p class="signal-loading"><span class="loading-ring" aria-hidden="true"></span>Loading Signals…</p></div></div>`;
-    $('#new-signal').onclick=()=>{
-      const d=modal('Share a Signal',`<form id="signal-form" class="account-form"><label>Your update<textarea name="text" maxlength="2000" rows="4" placeholder="What’s on your mind?"></textarea></label><label>Optional photo, video or audio · 10 MB<input name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/*,audio/*"></label><p class="form-hint">Visible to your saved contacts for 24 hours. Words-only posts get their own card.</p><button class="primary-button">Publish</button></form>`);
-      $('#signal-form').onsubmit=safe(async e=>{e.preventDefault();const form=e.currentTarget;form.querySelector('button').disabled=true;try{const f=form.elements.file.files[0];if(!f&&!form.elements.text.value.trim())throw new Error('Write something or choose a file.');const a=f?await upload(f):null;await api('/signals',{method:'POST',body:{text:form.elements.text.value,attachmentId:a?.id}});d.close();await signals();}finally{form.querySelector('button').disabled=false;}});
-    };
-    const data=await api('/signals');if(!$('#signal-feed'))return;ctx.storeUsers(data.users);
-    const feed=$('#signal-feed');
-    if(!data.signals.length){feed.innerHTML='<div class="signal-empty"><strong>No Signals yet</strong><p>Save contacts and share your first update. It disappears after 24 hours.</p></div>';return;}
-    const byOwner=new Map();
-    for(const sig of data.signals){if(!byOwner.has(sig.ownerId))byOwner.set(sig.ownerId,[]);byOwner.get(sig.ownerId).push(sig);}
-    const pages=[...byOwner.entries()].map(([ownerId,list])=>{
-      const user=s.users.get(ownerId)||{id:ownerId,name:'LOLAN user',username:'user'};const mine=ownerId===s.self.id;
-      return `<section class="signal-user-page" data-owner="${esc(ownerId)}"><header class="signal-user-head">${ctx.avatar(user)}<div class="signal-user-id"><strong>${esc(user.name||'LOLAN user')}</strong><span>@${esc(user.username||'user')}${mine?' · You':''}</span></div><span class="signal-position" aria-live="polite">1 / ${list.length}</span></header><div class="signal-dots" aria-hidden="true">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><div class="signal-strip">${list.map(a=>signalSlide(a,mine)).join('')}</div><div class="signal-arrows"><button class="signal-arrow" data-dir="prev" aria-label="Previous">‹</button><button class="signal-arrow" data-dir="next" aria-label="Next">›</button></div></section>`;
-    });
-    feed.innerHTML=pages.join('');ctx.paintAvatars();bindMedia(root);
-    const strips=[...feed.querySelectorAll('.signal-user-page')];
-    function step(page,dir){
-      const strip=page.querySelector('.signal-strip');const w=strip.clientWidth;const idx=Math.round(strip.scrollLeft/w);const count=strip.children.length;
-      if(dir>0){if(idx<count-1)strip.scrollTo({left:(idx+1)*w,behavior:'smooth'});else{const next=page.nextElementSibling;if(next)next.scrollIntoView({behavior:'smooth',block:'start'});}}
-      else{if(idx>0)strip.scrollTo({left:(idx-1)*w,behavior:'smooth'});else{const prev=page.previousElementSibling;if(prev){const ps=prev.querySelector('.signal-strip');ps.scrollLeft=ps.scrollWidth;prev.scrollIntoView({behavior:'smooth',block:'start'});}}}
-    }
-    strips.forEach(page=>{
-      const strip=page.querySelector('.signal-strip');
-      strip.addEventListener('scroll',()=>{const i=Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth));page.querySelectorAll('.signal-dots i').forEach((d,n)=>d.classList.toggle('on',n===i));const pos=page.querySelector('.signal-position');if(pos)pos.textContent=`${Math.min(i+1,strip.children.length)} / ${strip.children.length}`;},{passive:true});
-      page.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>step(page,b.dataset.dir==='next'?1:-1));
-    });
-    feed.addEventListener('keydown',e=>{
-      const pages=[...feed.querySelectorAll('.signal-user-page')];if(!pages.length)return;
-      const current=pages.reduce((best,p)=>Math.abs(p.offsetTop-feed.scrollTop)<Math.abs(best.offsetTop-feed.scrollTop)?p:best,pages[0]);
-      if(e.key==='ArrowRight'){e.preventDefault();step(current,1);}
-      else if(e.key==='ArrowLeft'){e.preventDefault();step(current,-1);}
-      else if(e.key==='ArrowDown'&&current.nextElementSibling){e.preventDefault();current.nextElementSibling.scrollIntoView({behavior:'smooth',block:'start'});}
-      else if(e.key==='ArrowUp'&&current.previousElementSibling){e.preventDefault();current.previousElementSibling.scrollIntoView({behavior:'smooth',block:'start'});}
-    });
-    root.querySelectorAll('[data-delete-signal]').forEach(b=>b.onclick=safe(async()=>{await api(`/signals/${b.dataset.deleteSignal}`,{method:'DELETE'});await signals();}));
-  }
-  setInterval(()=>{document.querySelectorAll('[data-expiry]').forEach(el=>{if(new Date(el.dataset.expiry)<=new Date())el.remove();});document.querySelectorAll('.signal-user-page').forEach(p=>{if(!p.querySelector('.signal-slide'))p.remove();});},1000);
-  async function groups(){
-    const {users}=await api('/contacts');
-    const d=modal('Create a group',`<form id="group-create" class="account-form"><label>Group name<input name="name" required maxlength="80"></label><label>Description<textarea name="description" maxlength="300"></textarea></label><div>${users.map(u=>`<label><span><input type="checkbox" name="members" value="${esc(u.id)}"> ${esc(u.name)} · @${esc(u.username)}</span></label>`).join('')||'Save contacts to create a group.'}</div><button class="primary-button">Create group</button></form>`);
-    $('#group-create').onsubmit=safe(async e=>{e.preventDefault();const f=e.currentTarget;f.querySelector('button').disabled=true;try{const data=new FormData(f);const r=await api('/groups',{method:'POST',body:{name:data.get('name'),description:data.get('description'),memberIds:data.getAll('members')}});d.close();await ctx.syncChats();location.hash=`/chats/${r.id}`;}finally{f.querySelector('button').disabled=false;}});
-  }
-  async function groupInfo(chatId){
-    const data=await api(`/groups/${chatId}`);const admin=data.group.adminIds.includes(s.self.id);
-    const d=modal(data.group.name,`<p>${esc(data.group.description)}</p><div>${data.users.map(u=>`<div class="history-row"><div>${esc(u.name)} ${data.group.adminIds.includes(u.id)?'· Admin':''}</div>${admin?`<button data-member="${esc(u.id)}" data-action="${data.group.adminIds.includes(u.id)?'demote':'promote'}" class="text-button">${data.group.adminIds.includes(u.id)?'Remove admin':'Make admin'}</button><button data-member="${esc(u.id)}" data-action="remove" class="text-button">Remove</button>`:''}</div>`).join('')}</div>${admin?'<button id="add-member" class="secondary-button">Add contact</button>':''}<button id="leave-group" class="text-button">Leave group</button>`);
-    const change=async(uid,action)=>{await api(`/groups/${chatId}/members`,{method:'POST',body:{userId:uid,action}});await ctx.syncChats();if(uid===s.self.id&&action==='remove'){d.close();location.hash='/chats';}else await groupInfo(chatId);};
-    d.querySelectorAll('[data-member]').forEach(b=>b.onclick=safe(()=>change(b.dataset.member,b.dataset.action)));
-    $('#leave-group').onclick=safe(()=>change(s.self.id,'remove'));
-    if($('#add-member'))$('#add-member').onclick=safe(async()=>{const {users}=await api('/contacts');const box=modal('Add contact',users.filter(u=>!data.group.memberIds.includes(u.id)).map(u=>`<button class="contact-row" data-add="${esc(u.id)}">${esc(u.name)}</button>`).join('')||'<p>No more saved contacts.</p>');box.querySelectorAll('[data-add]').forEach(b=>b.onclick=safe(()=>change(b.dataset.add,'add')));});
-  }
-  async function callView(){
-    const root=$('#section-view');root.innerHTML='<div class="feature-page"><header class="feature-header"><div><h1>Calls</h1><p>Make time for a real conversation.</p></div><button id="call-contact" class="primary-button">Find a contact</button></header><div id="call-history">Loading…</div></div>';$('#call-contact').onclick=ctx.showContacts;
-    const data=await api('/calls');if(!$('#call-history'))return;
-    $('#call-history').innerHTML=data.calls.map(c=>{const uid=c.memberIds.find(i=>i!==s.self.id);return `<div class="history-row"><span>${icon(c.mode==='video'?'video':'calls')}</span><div><strong>${esc(s.users.get(uid)?.name||'LOLAN contact')}</strong><p>${esc(c.mode)} · ${esc(c.status)} · ${esc(new Date(c.createdAt).toLocaleString())}</p></div><button class="secondary-button" data-recall="${esc(c.chatId)}" data-mode="${esc(c.mode)}">Call</button></div>`;}).join('')||'<p class="empty-list">Your calls will appear here. Open a chat to start an audio or video call.</p>';
-    root.querySelectorAll('[data-recall]').forEach(b=>b.onclick=safe(()=>startCall(b.dataset.recall,b.dataset.mode)));
-  }
-  let tick=null,t0=0,facing='user',hideT=null;
-  const other=()=>{const id=(activeCall?.memberIds||[]).find(i=>i!==s.self.id)||activeCall?.callerId;return s.users.get(id)||{id:'',name:'LOLAN contact'};};
-  const mmss=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
-  function callStatus(incoming){
-    if(!activeCall)return;const live=activeCall.status==='accepted';if(live&&!t0)t0=Date.now();
-    const txt=live?mmss(Date.now()-t0):(incoming?'Incoming '+activeCall.mode+' call':(activeCall.status==='ringing'?'Ringing…':'Calling…'));
-    const el=$('#call-timer');if(el)el.innerHTML=live?`${txt} · <b class="hd">HD</b> ${activeCall.mode==='video'?'Video':'Voice'}`:txt;
-    const m=$('#mini-timer');if(m)m.textContent=live?txt:'Calling…';
-    const d=$('#live-call-dialog');if(d)d.classList.toggle('is-live',live);
-  }
-  function showMini(){
-    const d=$('#live-call-dialog');d?.close();let m=$('#call-mini');if(!m){m=document.createElement('div');m.id='call-mini';document.body.append(m);}
-    m.innerHTML=`<button class="mini-main" id="mini-open"><i></i>${esc(other().name)} · <span id="mini-timer"></span> · Tap to return</button><button id="mini-mute" class="mini-b" aria-label="Mute">${icon('mic')}</button><button id="mini-end" class="mini-b end" aria-label="End call">${icon('calls')}</button>`;
-    $('#mini-open').onclick=()=>{m.remove();d?.showModal();};
-    $('#mini-mute').onclick=()=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);m.classList.toggle('muted');};
-    $('#mini-end').onclick=safe(()=>endCall(activeCall?.status==='ringing'&&activeCall.callerId!==s.self.id?'decline':'end'));callStatus();
-  }
-  function wake(d){d.classList.remove('dim');clearTimeout(hideT);if(activeCall?.mode==='video')hideT=setTimeout(()=>d.classList.add('dim'),4000);}
-  function floatEmoji(e){const f=document.createElement('span');f.className='call-float';f.textContent=e;f.style.left=(20+Math.random()*60)+'%';$('#live-call-dialog').append(f);setTimeout(()=>f.remove(),2600);}
-  function dragPip(el,d){
-    let sx,sy,ox,oy,mv=false;el.style.touchAction='none';
-    el.onpointerdown=e=>{mv=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;el.setPointerCapture(e.pointerId);el.style.transition='none';};
-    el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;mv=true;el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';el.style.right='auto';el.style.bottom='auto';};
-    el.onpointerup=e=>{el.style.transition='.25s';const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;const L=r.left+r.width/2<W/2,T=r.top+r.height/2<H/2;el.style.left=L?'14px':(W-r.width-14)+'px';el.style.top=T?'96px':(H-r.height-130)+'px';};
-  }
-  function callDialog(incoming=false){
-    let d=$('#live-call-dialog');if(!d){d=document.createElement('dialog');d.id='live-call-dialog';document.body.append(d);}
-    $('#call-mini')?.remove();t0=0;clearInterval(tick);const vid=activeCall.mode==='video',u=other();
-    d.className=(vid?'vid ':'aud ')+(incoming?'incoming':'');
-    const ctl=(id,ic,lb)=>`<div class="cc"><button id="${id}" class="cbtn" aria-label="${lb}">${icon(ic)}</button>${vid?'':`<span>${lb}</span>`}</div>`;
-    d.innerHTML=`<video id="remote-video" autoplay playsinline></video><div class="call-bg"></div>
-    <div class="call-top"><button id="call-min" class="ctop" aria-label="Minimize">${icon('back')}</button>${vid?`<div class="ctitle">${esc(u.name)} · <span id="call-timer-v"></span></div><button id="flip-call" class="ctop" aria-label="Flip camera">↻</button>`:`<span class="lpill"><i></i>LOLAN AUDIO</span><button id="call-add" class="ctop wide">+ Add</button><button id="call-chat" class="ctop" aria-label="Open chat">${icon('chats')}</button>`}</div>
-    ${vid?'<span class="hdpill">HD</span>':''}
-    <div class="call-center"><div class="rings"><i></i><i></i><i></i><i></i><div class="cav">${ctx.avatar(u)}</div></div><h2>${esc(u.name)}</h2><p id="call-timer" class="csub"></p><p id="rtc-status" class="cstat">${incoming?'':'Ringing…'}</p></div>
-    <video id="local-video" autoplay playsinline muted class="pip"></video>
-    ${vid?'':'<button id="start-room" class="room-pill">▶ Start Watch Room</button>'}
-    ${incoming?`<div class="dock inc"><div class="cc"><button id="end-call" class="cbtn end" aria-label="Decline">${icon('calls')}</button><span>Decline</span></div><div class="cc"><button id="accept-call" class="cbtn ok" aria-label="Accept">${icon('calls')}</button><span>Accept</span></div></div>`:`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}${ctl('speaker-call','speaker','Speaker')}${vid?ctl('fx-call','smile','Effects'):ctl('video-call','video','Video')}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`}
-    <div class="fx-strip" hidden>${['❤️','🔥','😂','👏','🎉'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>`;
-    ctx.paintAvatars?.();
-    d.oncancel=e=>{e.preventDefault();safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'))();};
-    $('#end-call').onclick=safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'));
-    $('#call-min').onclick=showMini;
-    if($('#call-add'))$('#call-add').onclick=()=>toast('Group calls aren’t available yet.');
-    if($('#call-chat'))$('#call-chat').onclick=()=>{showMini();location.hash='#/chats';};
-    if($('#start-room'))$('#start-room').onclick=()=>{showMini();location.hash='#/movies';toast('Pick a title and tap Watch Together.');};
-    if($('#video-call'))$('#video-call').onclick=()=>toast('Switching to video mid-call isn’t supported yet. End and start a video call.');
-    $('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getAudioTracks()[0]?.enabled??true));};
-    if($('#speaker-call'))$('#speaker-call').onclick=async e=>{const r=$('#remote-video');try{if(r.setSinkId){const dv=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audiooutput');if(dv.length>1){const i=(Number(r.dataset.o||0)+1)%dv.length;await r.setSinkId(dv[i].deviceId);r.dataset.o=i;}}}catch{}e.currentTarget.classList.toggle('on');};
-    if($('#camera-call'))$('#camera-call').onclick=e=>{local?.getVideoTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getVideoTracks()[0]?.enabled??true));};
-    if($('#flip-call'))$('#flip-call').onclick=safe(async()=>{facing=facing==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});const nt=ns.getVideoTracks()[0];const old=local.getVideoTracks()[0];await pc?.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(nt);local.removeTrack(old);old.stop();local.addTrack(nt);$('#local-video').srcObject=local;});
-    if($('#fx-call'))$('#fx-call').onclick=()=>{const f=d.querySelector('.fx-strip');f.hidden=!f.hidden;};
-    d.querySelectorAll('.fx-strip button').forEach(b=>b.onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>floatEmoji(b.dataset.e),i*120);});
-    if(incoming)$('#accept-call').onclick=safe(async()=>{const b=$('#accept-call');b.disabled=true;try{await preparePeer();await callEvent('accept');activeCall.status='accepted';d.classList.remove('incoming');$('.dock').outerHTML=`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`;$('#end-call').onclick=safe(()=>endCall('end'));$('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on');};}catch(e){b.disabled=false;throw e;}});
-    d.onclick=e=>{if(vid&&!e.target.closest('button'))wake(d);};
-    tick=setInterval(()=>{callStatus(incoming);const v=$('#call-timer-v');if(v)v.textContent=t0?mmss(Date.now()-t0):'Calling…';},500);callStatus(incoming);
-    if(vid){dragPip($('#local-video'),d);wake(d);}
-    if(!d.open)d.showModal();if(local)$('#local-video').srcObject=local;
-  }
-  async function callEvent(action,payload){if(!activeCall)return;return api(`/calls/${activeCall._id}/event`,{method:'POST',body:{action,payload}});}
-  async function preparePeer(){
-    if(preparing)return preparing;
-    preparing=preparePeerInner().finally(()=>{preparing=null;});return preparing;
-  }
-  async function preparePeerInner(){
-    if(pc)return;
-    const callId=activeCall?._id;
-    const settings=await api('/ice');const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:activeCall.mode==='video'});
-    if(!activeCall||activeCall._id!==callId){stream.getTracks().forEach(t=>t.stop());return;}local=stream;pc=new RTCPeerConnection(settings);const current=pc;
-    local.getTracks().forEach(t=>pc.addTrack(t,local));if($('#local-video'))$('#local-video').srcObject=local;
-    pc.ontrack=e=>{if($('#remote-video')){$('#remote-video').srcObject=e.streams[0];$('#remote-video').play().catch(()=>toast('Press play to hear the call.'));}};
-    pc.onicecandidate=e=>{if(e.candidate)callEvent('ice',e.candidate.toJSON()).catch(()=>{});};
-    pc.onconnectionstatechange=()=>{if($('#rtc-status'))$('#rtc-status').textContent=current.connectionState==='connected'?'Connected':current.connectionState==='failed'?'Connection failed. End the call and try again.':current.connectionState;};
-  }
-  async function startCall(chatId,mode){
-    if(activeCall)throw new Error('End your current call first.');
-    if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser cannot make calls.');
-    await api('/ice');activeCall=(await api('/calls',{method:'POST',body:{chatId,mode}})).call;callDialog();timer=setTimeout(()=>safe(()=>endCall())(),65000);
-  }
-  function closeCall(){clearTimeout(timer);pc?.close();pc=null;local?.getTracks().forEach(t=>t.stop());local=null;ice=[];activeCall=null;clearInterval(tick);clearTimeout(hideT);t0=0;$('#call-mini')?.remove();$('#live-call-dialog')?.close();}
-  async function endCall(action='end'){try{await callEvent(action);}finally{closeCall();}}
-  async function event(data){
-    if(data.type==='presence.changed' && $('#peer-presence')?.dataset.user===data.userId)$('#peer-presence').textContent=data.online?'Online':'Offline';
-    if(data.type==='signals.changed'&&s.section==='signals')await signals();
-    if(data.type==='room.changed'&&data.token===roomToken)await refreshRoom();
-    if(data.type==='call.invite'&&data.call.callerId!==s.self.id){if(activeCall){api(`/calls/${data.call._id}/event`,{method:'POST',body:{action:'decline'}}).catch(()=>{});return;}activeCall=data.call;callDialog(true);timer=setTimeout(()=>{if(activeCall?.status==='ringing'){closeCall();toast('Missed call.');}},65000);}
-    if(data.type==='call.state'&&activeCall?._id===data.call._id){
-      activeCall=data.call;if(activeCall.status==='accepted'){clearTimeout(timer);await preparePeer();if(activeCall.callerId===s.self.id){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await callEvent('offer',offer);}}
-      else{toast(`Call ${activeCall.status}.`);closeCall();if(s.section==='calls')await callView();}
-    }
-    if(data.type==='call.signal'&&activeCall?._id===data.callId){
-      if(data.action==='ice'){if(pc?.remoteDescription)await pc.addIceCandidate(data.payload);else ice.push(data.payload);return;}
-      await preparePeer();await pc.setRemoteDescription(data.payload);for(const candidate of ice)await pc.addIceCandidate(candidate);ice=[];
-      if(data.action==='offer'){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await callEvent('answer',answer);}
-    }
-  }
-  async function tmdb(path){const r=await fetch(`${config.MOVIE_SERVER}/api/tmdb${path}`,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('The movie service is unavailable. Try again.');return r.json();}
-  function poster(m){return m.poster_path?`https://image.tmdb.org/t/p/w342${m.poster_path}`:'';}
-  async function movies(){
-    const root=$('#section-view');root.innerHTML=`<div class="feature-page"><header class="feature-header"><div><h1>Movies & series</h1><p>Find a story. Invite your people.</p></div></header><form id="movie-search" class="search-box"><input name="q" placeholder="Search movies & series" aria-label="Search movies"><button>Search</button></form><div class="button-row"><button class="text-button" id="trending-movies">Trending</button><button class="text-button" id="saved-movies">Watchlist</button><button class="text-button" id="recent-movies">Recently opened</button></div><div id="movie-grid" class="movie-grid">Loading…</div><p class="form-hint">Movie information from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>`;
-    function draw(list){if(!$('#movie-grid'))return;$('#movie-grid').innerHTML=list.map((m,i)=>`<button class="poster-card" data-movie="${i}">${poster(m)?`<img loading="lazy" src="${esc(poster(m))}" alt="">`:'<div class="poster-blank">LOLAN</div>'}<strong>${esc(m.title||m.name)}</strong><small>${esc((m.release_date||m.first_air_date||'').slice(0,4))} · ${m.media_type==='tv'?'Series':'Movie'}</small></button>`).join('')||'<p>No titles found.</p>';root.querySelectorAll('[data-movie]').forEach(b=>b.onclick=safe(()=>movieDetails(list[Number(b.dataset.movie)])));}
-    const key=()=>`lolan.watchlist.${s.self.id}`;
-    const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]');}catch{return [];}};
-    const trending=safe(async()=>draw((await tmdb('/trending/all/week')).results.filter(m=>['tv','movie'].includes(m.media_type))));
-    $('#trending-movies').onclick=trending;$('#saved-movies').onclick=()=>draw(read(key()));$('#recent-movies').onclick=()=>draw(read(`lolan.recent.${s.self.id}`));
-    $('#movie-search').onsubmit=safe(async e=>{e.preventDefault();const q=e.currentTarget.elements.q.value.trim();if(q)draw((await tmdb(`/search/multi?query=${encodeURIComponent(q)}&include_adult=false`)).results.filter(m=>['tv','movie'].includes(m.media_type)));else await trending();});await trending();
-  }
-  async function movieDetails(item){
-    const type=item.media_type==='tv'?'tv':'movie';const m=await tmdb(`/${type}/${item.id}`);const movie={id:m.id,type,title:m.title||m.name,season:1,episode:1};
-    const d=modal(movie.title,`<p class="form-hint">${esc(m.overview||'')}</p>${type==='tv'?`<div class="account-form"><label>Season<select id="season-select">${(m.seasons||[]).filter(a=>a.season_number>0).map(a=>`<option value="${a.season_number}">${esc(a.name)}</option>`).join('')}</select></label><label>Episode<select id="episode-select"></select></label></div>`:''}<div class="button-row"><button id="watch-alone" class="primary-button">Watch alone</button><button id="watch-room" class="secondary-button">Watch Together</button><button id="watch-save" class="text-button">Toggle watchlist</button><button id="watch-trailer" class="text-button">Trailer</button></div>`);
-    if(type==='tv'){const load=async()=>{movie.season=Number($('#season-select').value);const season=await tmdb(`/tv/${m.id}/season/${movie.season}`);if(!$('#episode-select'))return;$('#episode-select').innerHTML=season.episodes.map(e=>`<option value="${e.episode_number}">${e.episode_number}. ${esc(e.name)}</option>`).join('');movie.episode=Number($('#episode-select').value)||1;};$('#season-select').onchange=safe(load);$('#episode-select').onchange=e=>movie.episode=Number(e.target.value);await load();}
-    $('#watch-alone').onclick=()=>{d.close();player(movie);try{const k=`lolan.recent.${s.self.id}`;const list=JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify([item,...list.filter(x=>x.id!==item.id)].slice(0,30)));}catch{}};
-    $('#watch-room').onclick=safe(async()=>{const result=await api('/rooms',{method:'POST',body:{movie}});d.close();location.hash=`/lolan-cinema/${result.room.token}`;});
-    $('#watch-save').onclick=()=>{try{const k=`lolan.watchlist.${s.self.id}`,list=JSON.parse(localStorage.getItem(k)||'[]');const exists=list.some(x=>x.id===item.id&&x.media_type===item.media_type);localStorage.setItem(k,JSON.stringify(exists?list.filter(x=>x.id!==item.id||x.media_type!==item.media_type):[item,...list].slice(0,200)));toast(exists?'Removed from watchlist.':'Added to watchlist.');}catch{toast('Watchlist storage unavailable.');}};
-    $('#watch-trailer').onclick=safe(async()=>{const videos=await tmdb(`/${type}/${item.id}/videos`);const v=videos.results.find(x=>x.site==='YouTube'&&x.type==='Trailer');if(!v)throw new Error('No trailer available.');modal('Trailer',`<iframe class="movie-frame" src="https://www.youtube.com/embed/${encodeURIComponent(v.key)}" title="Trailer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`);});
-  }
-  function embed(m){return `https://vidsrc.mov/embed/${m.type==='tv'?`tv/${m.id}/${m.season}/${m.episode}`:`movie/${m.id}`}`;}
-  function player(movie){const d=modal(movie.title,`<iframe id="movie-frame" class="movie-frame" title="Movie player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="button-row"><button id="player-full" class="secondary-button">Fullscreen</button></div>`);d.classList.add('wide-dialog');$('#movie-frame').src=embed(movie);$('#player-full').onclick=safe(async()=>{await $('#movie-frame').requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}});d.addEventListener('close',()=>{d.querySelectorAll('iframe').forEach(f=>f.remove());d.classList.remove('wide-dialog');},{once:true});}
-  async function room(token){roomToken=token;const result=await api(`/rooms/${encodeURIComponent(token)}/join`,{method:'POST'});const root=$('#section-view');root.innerHTML=`<div class="feature-page"><header class="feature-header"><div><h1>${esc(result.room.movie.title)}</h1><p>Watch room · <span id="room-members"></span></p></div><button id="leave-room" class="secondary-button">Leave</button></header><div class="button-row"><button id="room-play" class="primary-button">Open player</button><button id="room-share" class="secondary-button">Share invite</button><button id="room-whatsapp" class="secondary-button">WhatsApp</button><button id="room-contact" class="secondary-button">Invite contact</button></div><p class="form-hint">Room chat is live. This embedded player uses individual playback controls; automatic playback synchronization is unavailable.</p><div id="room-log" class="room-log"></div><form id="room-form" class="search-box"><input name="text" required maxlength="2000" placeholder="Chat with your room" aria-label="Room message"><button>Send</button></form></div>`;
-    $('#room-play').onclick=()=>player(result.room.movie);const url=`${location.origin}${location.pathname.replace(/index\.html$/,'')}#/lolan-cinema/${token}`;
-    $('#room-whatsapp').onclick=()=>window.open(`https://wa.me/?text=${encodeURIComponent('Join my LOLAN watch room: '+url)}`,'_blank','noopener');
-    $('#room-share').onclick=safe(async()=>{if(navigator.share)await navigator.share({title:'Join my LOLAN watch room',url});else{await navigator.clipboard.writeText(url);toast('Invite copied.');}});
-    $('#room-contact').onclick=safe(async()=>{const data=await api('/contacts');const d=modal('Invite a contact',data.users.map(u=>`<button class="contact-row" data-invite="${esc(u.id)}">${esc(u.name)} · @${esc(u.username)}</button>`).join('')||'<p>Save a contact first.</p>');d.querySelectorAll('[data-invite]').forEach(b=>b.onclick=safe(async()=>{const {chat}=await api('/chats/direct',{method:'POST',body:{userId:b.dataset.invite}});await api(`/chats/${chat.id}/messages`,{method:'POST',body:{text:`Join my watch room: ${url}`,clientMessageId:crypto.randomUUID()}});toast('Invitation sent.');d.close();}));});
-    $('#room-form').onsubmit=safe(async e=>{e.preventDefault();const input=e.currentTarget.elements.text;await api(`/rooms/${token}/chat`,{method:'POST',body:{text:input.value}});input.value='';});
-    $('#leave-room').onclick=safe(async()=>{await api(`/rooms/${token}/membership`,{method:'DELETE'});roomToken='';location.hash='/movies';});await refreshRoom();
-  }
-  async function refreshRoom(){if(!roomToken||!$('#room-log'))return;const {room}=await api(`/rooms/${roomToken}`);if(!$('#room-log'))return;$('#room-members').textContent=`${room.memberIds.length} people`;$('#room-log').innerHTML=room.chat.map(m=>`<p><strong>@${esc(m.username)}</strong> ${linkify(m.text)}</p>`).join('');$('#room-log').scrollTop=$('#room-log').scrollHeight;}
-  async function enablePush(enabled){
-    if(!('serviceWorker'in navigator)||!('PushManager'in window))throw new Error('Background notifications are unavailable in this browser.');
-    const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>{throw new Error('Background notifications need a separate sw.js file beside index.html, which this single-file build does not include.');});await navigator.serviceWorker.ready;
-    const existing=await reg.pushManager.getSubscription();
-    if(!enabled){if(existing){await api('/push',{method:'DELETE',body:{endpoint:existing.endpoint}});await existing.unsubscribe();}return;}
-    const f=await api('/features');if(!f.push)throw new Error('Add the VAPID notification settings on Render first.');
-    const k=f.vapidPublicKey;const bytes=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-    const sub=existing||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});await api('/push',{method:'POST',body:sub.toJSON()});toast('Background notifications enabled.');
-  }
-  async function signOut(){
-    try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();const sub=await reg?.pushManager.getSubscription();if(sub){await api('/push',{method:'DELETE',body:{endpoint:sub.endpoint}});await sub.unsubscribe();}}}catch{toast('Could not remove this device’s notification subscription.');}
-    if(activeCall)try{await endCall();}catch{}
-    await ctx.auth().signOut();
-  }
-  function reset(){closeCall();if(recorder?.state==='recording')recorder.stop();recordStream?.getTracks().forEach(t=>t.stop());for(const url of blobs)URL.revokeObjectURL(url);blobs.clear();roomToken='';}
-  return {signOut,groups:safe(groups),linkify,mediaMarkup,bindMedia,mountChat,event:data=>{eventQueue=eventQueue.then(()=>event(data)).catch(e=>toast(e.message));},presence,enablePush,reset,section:safe(async(name,parts)=>{roomToken='';if(name==='signals')return signals();if(name==='calls')return callView();if(parts[1]==='room'&&parts[2])return room(parts[2]);return movies();})};
-}
-
-
-const $ = selector => document.querySelector(selector);
-const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-const paths = {speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/>',
-  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
-  chats: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-1 2V11.5A8.5 8.5 0 0 1 11.5 3h1a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M8 10h8M8 14h5"/>',
-  movies: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',
-  calls: '<path d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 22 2 14 3 5Z"/>',
-  signals: '<circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12M3 3a13 13 0 0 0 0 18M21 3a13 13 0 0 1 0 18"/>',
-  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3Z"/>',
-  back: '<path d="m14 5-7 7 7 7"/>', send: '<path d="m5 12 7-7 7 7M12 5v15"/>',
-  close: '<path d="m6 6 12 12M18 6 6 18"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
-  group: '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/>',
-  contacts: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M7 18a5 5 0 0 1 10 0M2 7h3M2 12h3M2 17h3"/>',
-  settings: '<path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/><circle cx="12" cy="12" r="4"/>',
-  dots: '<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
-  reply: '<path d="m9 8-5 4 5 4M4 12h9a7 7 0 0 1 7 7"/>',
-  edit: '<path d="m4 20 4-1L19 8a2.1 2.1 0 0 0-3-3L5 16ZM13 7l4 4"/>',
-  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>'
-};
-const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.chats}</svg>`;
-const brand = '<a class="brand" href="#/chats"><span class="brand-mark" aria-hidden="true">L</span>LOLAN</a>';
-const s = { self: null, users: new Map(), chats: [], messages: new Map(), older: new Map(), drafts: new Map(), avatars: new Map(), hidden: new Set(), selected: '', section: 'chats', filter: 'all', search: '', contacts: new Set(), reply: null, socket: null, reconnect: null, epoch: 0, sync: null, notify: false };
-let auth;
-let retryCount = 0;
-let refreshTimer;
-let lastTyping = 0;
-let typingTimer;
-const pendingAvatars = new Set();
-const readPositions = new Map();
-const loadingMessages = new Map();
-let mutationTick = 0;
-function toast(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => { $('#toast').hidden = true; }, 5000); }
-function fmt(value) { return new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
-function peer(chat) { return s.users.get(chat?.memberIds.find(id => id !== s.self?.id)) || { id: '', name: 'LOLAN user', username: 'user' }; }
-function chatName(chat) { return chat.kind === 'group' ? chat.name : peer(chat).name; }
-function preview(message) { return message?.deleted ? 'Message deleted' : message?.text || message?.attachment?.name || (message?.location ? 'Shared location' : 'Start a conversation'); }
-function dialog(name, html) { const element = $(`#${name}-dialog`); element.innerHTML = html; element.querySelectorAll('[data-close]').forEach(button => button.onclick = () => element.close()); if (!element.open) element.showModal(); return element; }
-function heading(title, id) { return `<div class="dialog-heading"><h2 id="${id}">${esc(title)}</h2><button class="icon-button" data-close aria-label="Close">${icon('close')}</button></div>`; }
-function avatar(user) {
-  const key = `${user.id}:${user.avatarVersion || 0}`; const url = s.avatars.get(key);
-  return `<span class="avatar" data-avatar="${esc(key)}" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="">` : esc(user.name?.slice(0, 1).toUpperCase() || 'L')}</span>`;
-}
-function paintAvatars() {
-  for (const user of s.users.values()) {
-    const key = `${user.id}:${user.avatarVersion || 0}`;
-    if (!user.avatarVersion || s.avatars.has(key) || pendingAvatars.has(key)) continue;
-    pendingAvatars.add(key); const epoch = s.epoch;
-    auth.request(`/avatars/${encodeURIComponent(user.id)}`, { blob: true }).then(blob => {
-      if (epoch !== s.epoch) return;
-      const url = URL.createObjectURL(blob); s.avatars.set(key, url);
-      document.querySelectorAll('[data-avatar]').forEach(element => { if (element.dataset.avatar === key) element.innerHTML = `<img src="${esc(url)}" alt="">`; });
-    }).catch(() => {}).finally(() => pendingAvatars.delete(key));
-  }
-}
-
-const features = createFeatures({ s, $, esc, icon, toast, config, avatar, paintAvatars, auth: () => auth, putMessage, renderMessages, queueRefresh, storeUsers, showContacts, syncChats });
-function clearAccount() {
-  s.epoch++; features.reset(); disconnect(); clearTimeout(refreshTimer); clearTimeout(typingTimer);
-  for (const url of s.avatars.values()) URL.revokeObjectURL(url);
-  Object.assign(s, { self: null, chats: [], selected: '', reply: null, sync: null });
-  for (const map of [s.users, s.messages, s.older, s.drafts, s.avatars, s.contacts, s.hidden]) map.clear();
-  pendingAvatars.clear(); readPositions.clear(); loadingMessages.clear();
-  document.querySelectorAll('dialog[open]').forEach(element => element.close());
-  $('#workspace').hidden = true; $('#conversation').innerHTML = ''; $('#chat-list').innerHTML = '';
-  $('#chat-search').value = ''; s.search = ''; s.filter = 'all';
-}
-function authScreen(content) { $('#auth-view').hidden = false; $('#auth-view').innerHTML = `<div class="auth-layout"><aside class="auth-brand-panel"><span class="auth-monogram">L</span><h2>LOLAN</h2><p>Conversations. Moments. Together.</p></aside><div class="auth-card">${brand}${content}</div></div>`; }
-function authMessage(error) {
-  const messages = {
-    'auth/popup-blocked': 'Allow the sign-in pop-up, then try again.',
-    'auth/popup-closed-by-user': 'Sign-in was closed. Try again when you are ready.',
-    'auth/unauthorized-domain': 'Add this website’s hostname in Firebase Authentication → Settings → Authorized domains.',
-    'auth/invalid-credential': 'The email or password is incorrect.',
-    'auth/email-already-in-use': 'An account already uses this email. Choose Sign in.',
-    'auth/invalid-email': 'Enter a valid email address.',
-    'auth/weak-password': 'Use a password with at least 6 characters.',
-    'auth/invalid-phone-number': 'Use a full phone number with country code, for example +256…',
-    'auth/invalid-verification-code': 'That verification code is incorrect.',
-    'auth/code-expired': 'That code expired. Request a new one.',
-    'auth/too-many-requests': 'Too many attempts. Wait a while before trying again.',
-    'auth/operation-not-allowed': 'Enable this sign-in provider in Firebase Authentication → Sign-in method.'
-  };
-  return messages[error?.code] || error?.message || 'Sign-in could not finish. Please retry.';
-}
-function showLogin() {
-  auth?.resetPhone?.();
-  authScreen(`<h1>Your conversations.<br>Your LOLAN identity.</h1><p>Sign in, then choose the unique username people will use to find you.</p>
-    <div class="auth-tabs" role="tablist" aria-label="Sign-in method">
-      <button type="button" role="tab" aria-selected="true" data-auth-tab="email">Email</button>
-      <button type="button" role="tab" aria-selected="false" data-auth-tab="phone">Phone</button>
-    </div>
-    <section id="email-auth" class="auth-panel">
-      <form id="email-form" class="account-form">
-        <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-        <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"></label>
-        <div class="auth-actions"><button class="primary-button" type="submit" data-email-action="signin">Sign in</button><button class="secondary-button" type="button" data-email-action="signup">Create account</button></div>
-      </form>
-    </section>
-    <section id="phone-auth" class="auth-panel" hidden>
-      <form id="phone-form" class="account-form">
-        <label>Phone number<input name="phone" type="tel" required autocomplete="tel" placeholder="+256 700 000000"></label>
-        <p class="form-hint">Use the complete number with country code. Firebase may send an SMS; your mobile provider's standard rates may apply.</p>
-        <div id="recaptcha-container" class="recaptcha-container"></div>
-        <button class="primary-button auth-submit" type="submit">Send verification code</button>
-      </form>
-      <form id="code-form" class="account-form" hidden>
-        <label>Verification code<input name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="6-digit code"></label>
-        <button class="primary-button auth-submit" type="submit">Verify and continue</button>
-        <button id="change-phone" class="text-button" type="button">Use a different number</button>
-      </form>
-    </section>
-    <div class="auth-divider"><span>or</span></div>
-    <button id="google-login" class="secondary-button auth-submit">Continue with Google</button>
-    <p id="auth-error" class="form-error" role="alert"></p>`);
-
-  const setError = value => { if ($('#auth-error')) $('#auth-error').textContent = value || ''; };
-  document.querySelectorAll('[data-auth-tab]').forEach(button => button.onclick = () => {
-    const phone = button.dataset.authTab === 'phone';
-    document.querySelectorAll('[data-auth-tab]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
-    $('#email-auth').hidden = phone; $('#phone-auth').hidden = !phone; setError('');
-    if (!phone) auth.resetPhone();
-  });
-
-  $('#email-form').onsubmit = event => submitEmail(event, 'signin');
-  $('[data-email-action="signup"]').onclick = event => submitEmail(event, 'signup');
-  async function submitEmail(event, action) {
-    event.preventDefault(); const form = $('#email-form');
-    if (!form.reportValidity()) return;
-    const controls = form.querySelectorAll('button'); controls.forEach(button => { button.disabled = true; }); setError('');
-    const values = new FormData(form);
-    try {
-      if (action === 'signup') await auth.signUpEmail(values.get('email'), values.get('password'));
-      else await auth.signInEmail(values.get('email'), values.get('password'));
-    } catch (error) { setError(authMessage(error)); controls.forEach(button => { button.disabled = false; }); }
-  }
-
-  $('#phone-form').onsubmit = async event => {
-    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
-    if (!form.reportValidity()) return;
-    button.disabled = true; setError('');
-    try { await auth.sendPhoneCode(new FormData(form).get('phone'), 'recaptcha-container'); form.hidden = true; $('#code-form').hidden = false; $('#code-form input').focus(); }
-    catch (error) { setError(authMessage(error)); button.disabled = false; }
-  };
-  $('#code-form').onsubmit = async event => {
-    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
-    if (!form.reportValidity()) return;
-    button.disabled = true; setError('');
-    try { await auth.confirmPhoneCode(new FormData(form).get('code')); }
-    catch (error) { setError(authMessage(error)); button.disabled = false; }
-  };
-  $('#change-phone').onclick = () => { auth.resetPhone(); $('#code-form').hidden = true; $('#phone-form').hidden = false; $('#phone-form button').disabled = false; setError(''); };
-  $('#google-login').onclick = async () => {
-    const button = $('#google-login'); button.disabled = true; setError('');
-    try { await auth.signInGoogle(); }
-    catch (error) { setError(authMessage(error)); if (button.isConnected) button.disabled = false; }
-  };
-}
-
-async function preparePhoto(file) {
-  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10000000) throw new Error('Choose a JPEG, PNG or WebP photo under 10 MB.');
-  const image = await createImageBitmap(file);
-  try {
-    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
-    const context = canvas.getContext('2d'); context.fillStyle = '#202328'; context.fillRect(0, 0, 256, 256);
-    const size = Math.min(image.width, image.height);
-    context.drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 0, 0, 256, 256);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .86));
-    if (!blob) throw new Error('Could not prepare that photo.');
-    return blob;
-  } finally { image.close(); }
-}
-function showOnboarding() {
-  let photo = null; let photoUrl; let checkTimer; let revision = 0;
-  authScreen(`<h1>Make it yours.</h1><p>Your username is how people find you on LOLAN.</p><form id="profile-create" class="account-form"><label class="photo-choice"><span id="photo-preview" class="avatar">${esc(auth.user?.displayName?.slice(0, 1) || 'L')}</span><span>Choose profile photo<small>Optional · JPEG, PNG or WebP</small></span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Display name<input name="name" maxlength="60" required autocomplete="nickname" value="${esc(auth.user?.displayName || '')}"></label><label>Username<div class="username-field"><span>@</span><input id="username" name="username" pattern="[a-zA-Z][a-zA-Z0-9_]{2,23}" maxlength="24" minlength="3" required autocomplete="off" placeholder="rajola"></div></label><p id="username-state" class="form-hint">3–24 letters, numbers or underscores.</p><label>About you<textarea name="bio" maxlength="240" rows="2" placeholder="A little about you"></textarea></label><p id="profile-error" class="form-error" role="alert"></p><button class="primary-button auth-submit" type="submit">Create my profile</button></form><button id="switch-account" class="text-button">Use another Google account</button>`);
-  $('#switch-account').onclick = () => auth.signOut().catch(error => toast(error.message));
-  $('#photo-file').onchange = async event => {
-    const current = ++revision;
-    try { const prepared = await preparePhoto(event.target.files[0]); if (current !== revision || !$('#photo-preview')) return; photo = prepared; if (photoUrl) URL.revokeObjectURL(photoUrl); photoUrl = URL.createObjectURL(photo); $('#photo-preview').innerHTML = `<img src="${esc(photoUrl)}" alt="Selected profile photo">`; }
-    catch (error) { if ($('#profile-error')) $('#profile-error').textContent = error.message; }
-  };
-  $('#username').oninput = event => {
-    clearTimeout(checkTimer); const input = event.target.value; $('#username-state').textContent = '3–24 letters, numbers or underscores.';
-    if (!/^[a-z][a-z0-9_]{2,23}$/i.test(input)) return;
-    checkTimer = setTimeout(async () => {
-      try { const result = await auth.request(`/usernames/${encodeURIComponent(input)}`); if ($('#username')?.value === input) $('#username-state').textContent = result.available ? `@${result.username} is available.` : 'That username is already taken.'; }
-      catch (error) { if ($('#username')?.value === input) $('#username-state').textContent = error.message; }
-    }, 350);
-  };
-  $('#profile-create').onsubmit = async event => {
-    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
-    button.disabled = true; $('#profile-error').textContent = ''; clearTimeout(checkTimer);
-    try {
-      const values = new FormData(form);
-      await auth.request('/me', { method: 'POST', body: { username: values.get('username'), name: values.get('name'), bio: values.get('bio') } });
-      if (photo) { try { await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); } catch { toast('Profile created. You can retry the photo from your profile.'); } }
-      if (photoUrl) URL.revokeObjectURL(photoUrl); await bootAccount(auth.user);
-    } catch (error) {
-      if (error.code === 'profile_exists') { await bootAccount(auth.user); return; }
-      if ($('#profile-error')) $('#profile-error').textContent = error.message;
-    } finally { if (button.isConnected) button.disabled = false; }
-  };
-}
-
-async function bootAccount(user) {
-  clearAccount(); const epoch = s.epoch;
-  if (!user) { showLogin(); return; }
-  authScreen('<span class="loading-ring" aria-hidden="true"></span><h1>Opening your account…</h1><p>This can take a moment when the server is starting.</p>');
-  try {
-    const result = await auth.request('/me'); if (epoch !== s.epoch) return;
-    if (!result.user) { showOnboarding(); return; }
-    s.self = result.user; s.users.set(result.user.id, result.user);
-    try { s.notify = localStorage.getItem(`lolan.notifications.${s.self.id}`) === 'true'; } catch { s.notify = false; }
-    $('#auth-view').hidden = true; $('#workspace').hidden = false;
-    await syncChats(); if (epoch !== s.epoch) return;
-    route(); connect();
-  } catch (error) {
-    if (epoch !== s.epoch) return;
-    $('#workspace').hidden = true;
-    authScreen(`<h1>Couldn’t open LOLAN.</h1><p>${esc(error.message)}</p><button id="retry-account" class="primary-button">Retry</button><button id="logout-account" class="text-button">Sign out</button>`);
-    $('#retry-account').onclick = () => bootAccount(auth.user);
-    $('#logout-account').onclick = () => auth.signOut().catch(error => toast(error.message));
-  }
-}
-
-function storeUsers(users) { for (const user of users || []) s.users.set(user.id, user); }
-async function syncChats() {
-  if (!s.self) return;
-  if (s.sync) return s.sync;
-  const epoch = s.epoch;
-  const promise = auth.request('/chats').then(result => {
-    if (epoch !== s.epoch) return;
-    storeUsers(result.users); s.chats = result.chats; renderList(); renderNav();
-  }).finally(() => { if (s.sync === promise) s.sync = null; });
-  s.sync = promise; return promise;
-}
-function queueRefresh() {
-  clearTimeout(refreshTimer); refreshTimer = setTimeout(() => syncChats().catch(error => toast(error.message)), 250);
-}
-function renderList() {
-  if (!s.self) return;
-  const query = s.search.trim().toLowerCase().replace(/^@/, '');
-  document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === s.filter)));
-  const found = s.chats.filter(chat => (s.filter !== 'unread' || chat.unread) && `${chatName(chat)} ${peer(chat).username}`.toLowerCase().includes(query));
-  $('#chat-list').innerHTML = found.length ? found.map(chat => `<button class="chat-row${s.selected === chat.id ? ' active' : ''}" data-chat="${esc(chat.id)}" aria-label="${esc(chatName(chat))}">${avatar(peer(chat))}<span class="row-content"><span class="row-top"><span class="row-name">${esc(chatName(chat))}</span><time class="row-time">${chat.lastMessage ? esc(fmt(chat.lastMessage.createdAt)) : ''}</time></span><span class="row-bottom"><span class="row-preview">${esc(preview(chat.lastMessage))}</span>${chat.unread ? `<span class="unread-badge">${Math.min(chat.unread, 99)}</span>` : ''}</span></span></button>`).join('') : `<div class="empty-list"><strong>${query ? 'No matching chats' : s.filter === 'unread' ? 'You’re all caught up' : 'Your conversations start here'}</strong>${query ? 'Try another name.' : s.filter === 'unread' ? 'No unread messages.' : 'Open Contacts to find someone by their @username.'}</div>`;
-  $('#chat-list').querySelectorAll('[data-chat]').forEach(button => button.onclick = () => { location.hash = `/chats/${button.dataset.chat}`; });
-  paintAvatars();
-}
-function renderNav() {
-  if (!s.self) return;
-  $('#floating-nav').innerHTML = `<a class="rail-brand desktop-only" href="#/chats" aria-label="LOLAN home">L</a>` + ['movies', 'calls', 'signals', 'chats'].map(name => `<a class="nav-item" href="#/${name}" title="${name}" aria-label="${name}" ${s.section === name ? 'aria-current="page"' : ''}>${icon(name)}<span class="nav-label">${name[0].toUpperCase() + name.slice(1)}</span></a>`).join('') + `<button class="nav-item desktop-only" id="rail-contacts" aria-label="Contacts" title="Contacts">${icon('contacts')}</button><button class="nav-item desktop-only" id="rail-groups" aria-label="Groups" title="Groups">${icon('group')}</button><span class="rail-spacer desktop-only"></span><button class="nav-item desktop-only" id="rail-settings" aria-label="Settings" title="Settings">${icon('settings')}<span class="nav-label">Settings</span></button><button class="nav-item rail-profile desktop-only" id="rail-profile" aria-label="Your profile" title="Your profile">${avatar(s.self)}</button>`;
-  $('#rail-contacts').onclick = showContacts; $('#rail-groups').onclick = features.groups;
-  $('#mobile-profile').innerHTML = avatar(s.self); $('#mobile-profile').onclick = () => showProfile(s.self);
-  $('#rail-settings').onclick = showSettings; $('#rail-profile').onclick = () => showProfile(s.self); paintAvatars();
-}
-
-async function route() {
-  if (!s.self) return;
-  const parts = location.hash.replace(/^#\/?/, '').split('/'); const old = s.selected;
-  if (parts[0] === 'lolan-cinema' && parts[1]) { const cinemaToken = parts[1]; parts.splice(0, 2, 'movies', 'room', cinemaToken); }
-  s.section = ['movies', 'calls', 'signals'].includes(parts[0]) ? parts[0] : 'chats';
-  $('#chats-view').hidden = s.section !== 'chats'; $('#section-view').hidden = s.section === 'chats';
-  document.body.classList.toggle('mobile-chat-open', s.section === 'chats' && Boolean(parts[1]));
-  renderNav(); document.title = `LOLAN · ${s.section[0].toUpperCase() + s.section.slice(1)}`;
-  if (s.section !== 'chats') {
-    await features.section(s.section, parts);
-    return;
-  }
-  s.selected = parts[1] || ''; if (old !== s.selected) s.reply = null;
-  renderList(); renderConversation();
-  if (s.selected) { try { await loadMessages(s.selected); } catch (error) { toast(error.message); } }
-}
-
-// Messages are kept only in this signed-in page's memory. MongoDB is the
-// source of history; localStorage contains only a notification preference.
-function putMessage(chatId, message) {
-  if (s.hidden.has(message.id)) return;
-  const list = s.messages.get(chatId) || [];
-  const index = list.findIndex(item => item.id === message.id || (item.senderId === message.senderId && item.clientMessageId === message.clientMessageId));
-  if (index >= 0 && !list[index].local && message.local) return;
-  if (index >= 0 && !list[index].local && (list[index].revision || 0) > (message.revision || 0)) return;
-  const value = { ...message, tick: ++mutationTick };
-  if (index < 0) list.push(value); else list[index] = value;
-  list.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
-  s.messages.set(chatId, list);
-}
-
-async function loadMessages(chatId, older = false) {
-  if (!s.self || !chatId) return;
-  const key = `${chatId}:${older}`; if (loadingMessages.has(key)) return loadingMessages.get(key);
-  const epoch = s.epoch; const tick = mutationTick; const cursor = older ? s.older.get(chatId) : null;
-  if (older && !cursor) return;
-  const task = auth.request(`/chats/${encodeURIComponent(chatId)}/messages${cursor ? `?before=${encodeURIComponent(cursor)}` : ''}`).then(result => {
-    if (epoch !== s.epoch) return;
-    const log = s.selected === chatId ? $('#message-log') : null;
-    const oldHeight = log?.scrollHeight || 0; const oldTop = log?.scrollTop || 0;
-    // Preserve events that arrived while this HTTP history request was running.
-    const changed = (s.messages.get(chatId) || []).filter(item => older || item.local || item.tick > tick);
-    s.messages.set(chatId, []);
-    for (const message of result.messages) putMessage(chatId, message);
-    for (const message of changed) putMessage(chatId, message);
-    s.older.set(chatId, result.before);
-    renderMessages(chatId, !older);
-    if (older && log) log.scrollTop = oldTop + log.scrollHeight - oldHeight;
-    if (!older) markRead();
-  }).finally(() => { if (loadingMessages.get(key) === task) loadingMessages.delete(key); });
-  loadingMessages.set(key, task); return task;
-}
-
-function renderConversation() {
-  const chat = s.chats.find(item => item.id === s.selected);
-  if (!chat) {
-    $('#conversation').innerHTML = `<div class="live-empty"><span class="empty-monogram">L</span><h2>${s.selected ? 'Conversation unavailable' : 'A little closer, wherever you are.'}</h2><p>${s.selected ? 'Open a conversation from your chats, or find a contact.' : 'Find a contact by their LOLAN username and say hello.'}</p><button id="empty-contacts" class="primary-button">Find a contact</button><a class="text-button" href="#/chats">Your chats</a></div>`;
-    $('#empty-contacts').onclick = showContacts; return;
-  }
-  const user = peer(chat);
-  $('#conversation').innerHTML = `<header class="conversation-header"><a class="icon-button back-chat" href="#/chats" aria-label="Back to chats">${icon('back')}</a><button id="chat-profile" class="profile-link" aria-label="View profile">${avatar(user)}</button><div class="conversation-person"><div class="person-name">${esc(chatName(chat))}</div><div class="person-handle">@${esc(user.username)}</div></div><div class="conversation-actions"><button class="conversation-action" id="audio-call" aria-label="Audio call">${icon('calls')}</button><button class="conversation-action" id="video-call" aria-label="Video call">${icon('video')}</button><button class="conversation-action info-button" id="chat-info" aria-label="Contact information">${icon('info')}</button></div></header><div id="message-log" class="message-log" aria-label="Messages" tabindex="0"></div><div id="typing-status" class="typing-status" role="status"></div><div class="composer-section"><div id="reply-container"></div><form id="composer-form" class="composer"><button type="button" id="attach-button" class="composer-tool" aria-label="Attachments">${icon('plus')}</button><textarea id="message-input" rows="1" maxlength="4000" aria-label="Message" placeholder="Write a message…"></textarea><button type="button" id="voice-button" class="composer-tool" aria-label="Voice note">${icon('mic')}</button><button type="submit" class="send-button" aria-label="Send message">${icon('send')}</button></form><p class="composer-note">Messages are not end-to-end encrypted yet.</p></div>`;
-  $('#chat-profile').onclick = $('#chat-info').onclick = () => showProfile(user);
-  features.mountChat(chat, user);
-  $('#message-input').value = s.drafts.get(chat.id) || '';
-  $('#message-input').oninput = event => {
-    s.drafts.set(chat.id, event.target.value); event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 112)}px`;
-    if (Date.now() - lastTyping > 2500) { lastTyping = Date.now(); sendTyping(Boolean(event.target.value)); }
-  };
-  $('#message-input').onkeydown = event => {
-    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); $('#composer-form').requestSubmit(); }
-  };
-  $('#composer-form').onsubmit = event => { event.preventDefault(); sendMessage(); };
-  $('#message-log').onscroll = markRead;
-  renderReply(); renderMessages(chat.id, true); paintAvatars();
-}
-
-function renderReply() {
-  if (!$('#reply-container')) return;
-  $('#reply-container').innerHTML = s.reply ? `<div class="reply-preview"><span><small>Replying to @${esc(s.reply.username)}</small><strong>${esc(s.reply.text)}</strong></span><button id="cancel-reply" class="icon-button reply-cancel" aria-label="Cancel reply">${icon('close')}</button></div>` : '';
-  if ($('#cancel-reply')) $('#cancel-reply').onclick = () => { s.reply = null; renderReply(); };
-}
-
-function renderMessages(chatId, bottom = false) {
-  if (s.section !== 'chats' || s.selected !== chatId || !$('#message-log')) return;
-  const log = $('#message-log'); const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
-  const list = s.messages.get(chatId) || [];
-  let day = '';
-  log.innerHTML = (s.older.get(chatId) ? '<button id="load-older" class="text-button load-older">Load earlier messages</button>' : '') + list.map(message => {
-    const mine = message.senderId === s.self.id; const date = new Date(message.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
-    const divider = date === day ? '' : `<div class="day-divider">${esc(date)}</div>`; day = date;
-    const source = list.find(item => item.id === message.replyTo?.id);
-    const quoted = source?.deleted ? 'Message deleted' : message.replyTo?.text;
-    const reactions = new Map(); for (const reaction of message.reactions || []) reactions.set(reaction.emoji, (reactions.get(reaction.emoji) || 0) + 1);
-    return divider + `<article class="message${mine ? ' mine' : ''}${message.deleted ? ' message-deleted' : ''}"><div class="bubble-wrap">${message.replyTo ? `<div class="reply-quote"><span>@${esc(message.replyTo.username)}</span><strong>${esc(quoted)}</strong></div>` : ''}<div class="bubble${message.deleted ? ' deleted-bubble' : ''}">${features.linkify(message.deleted ? 'Message deleted' : message.text)}${features.mediaMarkup(message)}</div>${reactions.size ? `<div class="reaction-row">${[...reactions].map(([emoji, count]) => `<button class="reaction" data-react-message="${esc(message.id)}" data-emoji="${esc(emoji)}" aria-label="React ${esc(emoji)}">${esc(emoji)} ${count}</button>`).join('')}</div>` : ''}<div class="message-meta"><time datetime="${esc(message.createdAt)}">${esc(fmt(message.createdAt))}</time>${message.edited && !message.deleted ? '<span>Edited</span>' : ''}${mine ? `<span class="message-status">${message.local === 'failed' ? 'Not sent' : message.local ? 'Sending…' : 'Sent'}</span>` : ''}${message.local === 'failed' ? `<button class="retry-message" data-retry="${esc(message.id)}">Retry</button>` : ''}</div></div>${!message.local ? `<button class="message-more" data-message="${esc(message.id)}" aria-label="Message actions">${icon('dots')}</button>` : ''}</article>`;
-  }).join('') || `<div class="empty-list">${loadingMessages.has(`${chatId}:false`) ? 'Loading messages…' : 'Say hello to start this conversation.'}</div>`;
-  features.bindMedia(log);
-  log.querySelectorAll('[data-message]').forEach(button => button.onclick = () => showMessageActions(chatId, button.dataset.message));
-  log.querySelectorAll('[data-retry]').forEach(button => button.onclick = () => deliver(chatId, button.dataset.retry));
-  log.querySelectorAll('[data-react-message]').forEach(button => button.onclick = () => react(chatId, button.dataset.reactMessage, button.dataset.emoji));
-  if ($('#load-older')) $('#load-older').onclick = async event => { event.target.disabled = true; try { await loadMessages(chatId, true); } catch (error) { toast(error.message); if (event.target.isConnected) event.target.disabled = false; } };
-  if (bottom || nearBottom) log.scrollTop = log.scrollHeight;
-}
-
-function sendMessage() {
-  const input = $('#message-input'); const content = input?.value.trim();
-  if (!content || !s.selected || content.length > 4000) return;
-  const nonce = crypto.randomUUID(); const chatId = s.selected;
-  putMessage(chatId, { id: `local-${nonce}`, chatId, senderId: s.self.id, clientMessageId: nonce, text: content, createdAt: new Date().toISOString(), local: 'sending', replyTo: s.reply ? { ...s.reply } : null, reactions: [] });
-  s.drafts.delete(chatId); input.value = ''; input.style.height = 'auto'; s.reply = null; renderReply(); sendTyping(false);
-  renderMessages(chatId, true); deliver(chatId, `local-${nonce}`);
-}
-
-async function deliver(chatId, messageId) {
-  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId);
-  if (!item?.local || item.inflight) return;
-  item.inflight = true; item.local = 'sending'; renderMessages(chatId);
-  const epoch = s.epoch;
-  try {
-    const result = await auth.request(`/chats/${chatId}/messages`, { method: 'POST', body: { clientMessageId: item.clientMessageId, text: item.text, ...(item.replyTo ? { replyId: item.replyTo.id } : {}) } });
-    if (epoch !== s.epoch) return;
-    putMessage(chatId, result.message); renderMessages(chatId, true); queueRefresh(); markRead();
-  } catch (error) {
-    if (epoch !== s.epoch) return;
-    // A WebSocket acknowledgement may already have replaced this optimistic
-    // item even if the HTTP response was interrupted. Never mark that failed.
-    const pending = (s.messages.get(chatId) || []).find(message => message.id === messageId && message.local);
-    if (pending) { pending.inflight = false; pending.local = 'failed'; toast(error.message); renderMessages(chatId); }
-  }
-}
-
-async function markRead() {
-  if (document.visibilityState !== 'visible' || s.section !== 'chats') return;
-  const chatId = s.selected; const log = $('#message-log');
-  if (!chatId || !log || log.scrollHeight - log.scrollTop - log.clientHeight > 90) return;
-  const last = (s.messages.get(chatId) || []).filter(item => !item.local).at(-1);
-  if (!last || readPositions.get(chatId) === last.id) return;
-  const epoch = s.epoch; readPositions.set(chatId, last.id);
-  try {
-    await auth.request(`/chats/${chatId}/read`, { method: 'PUT', body: { messageId: last.id } });
-    if (epoch !== s.epoch) return;
-    const chat = s.chats.find(item => item.id === chatId); if (chat) chat.unread = 0; renderList();
-  } catch { if (epoch === s.epoch && readPositions.get(chatId) === last.id) readPositions.delete(chatId); }
-}
-
-async function react(chatId, messageId, emoji) {
-  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item || item.deleted) return;
-  const selected = item.reactions?.some(reaction => reaction.userId === s.self.id && reaction.emoji === emoji);
-  const epoch = s.epoch;
-  try {
-    const result = await auth.request(`/chats/${chatId}/messages/${messageId}/reaction`, { method: 'PUT', body: { emoji: selected ? '' : emoji } });
-    if (epoch !== s.epoch) return; putMessage(chatId, result.message); renderMessages(chatId);
-  } catch (error) { if (epoch === s.epoch) toast(error.message); }
-}
-
-function showMessageActions(chatId, messageId) {
-  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item) return;
-  const mine = item.senderId === s.self.id; const epoch = s.epoch;
-  const element = dialog('message', heading('Message', 'message-title') + `<p class="action-excerpt">${esc(item.deleted ? 'Message deleted' : item.text)}</p><div class="message-action-list">${!item.deleted ? `<button id="reply-action">${icon('reply')}Reply</button><button id="copy-action">Copy text</button><div class="reaction-picker">${['👍', '❤️', '😂', '👏', '😮', '😢'].map(emoji => `<button data-reaction="${emoji}" aria-label="React ${emoji}">${emoji}</button>`).join('')}</div>${mine ? `<button id="edit-action">${icon('edit')}Edit message</button>` : ''}` : ''}<button id="delete-me">${icon('trash')}Delete for me</button>${mine && !item.deleted ? `<button id="delete-all" class="danger-action">${icon('trash')}Delete for everyone</button>` : ''}</div><p class="form-error" id="action-error" role="alert"></p>`);
-  if ($('#reply-action')) $('#reply-action').onclick = () => { s.reply = { id: item.id, text: item.text, username: s.users.get(item.senderId)?.username || 'user' }; element.close(); renderReply(); $('#message-input')?.focus(); };
-  if ($('#copy-action')) $('#copy-action').onclick = async () => { try { await navigator.clipboard.writeText(item.text); element.close(); toast('Copied.'); } catch { toast('Copy is unavailable in this browser. You can select the message text.'); } };
-  element.querySelectorAll('[data-reaction]').forEach(button => button.onclick = () => { element.close(); react(chatId, messageId, button.dataset.reaction); });
-  if ($('#edit-action')) $('#edit-action').onclick = () => {
-    element.innerHTML = heading('Edit message', 'message-title') + `<form id="edit-form" class="account-form"><label>Message<textarea id="edit-content" maxlength="4000" required rows="4">${esc(item.text)}</textarea></label><p id="action-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Save changes</button></form>`;
-    element.querySelector('[data-close]').onclick = () => element.close();
-    $('#edit-form').onsubmit = async event => {
-      event.preventDefault(); const button = event.currentTarget.querySelector('button'); button.disabled = true;
-      try { const result = await auth.request(`/chats/${chatId}/messages/${messageId}`, { method: 'PATCH', body: { text: $('#edit-content').value } }); if (epoch !== s.epoch) return; putMessage(chatId, result.message); element.close(); renderMessages(chatId); queueRefresh(); }
-      catch (error) { if (epoch === s.epoch && $('#action-error')) $('#action-error').textContent = error.message; }
-      finally { button.disabled = false; }
-    };
-  };
-  const remove = scope => async event => {
-    if (!confirm(scope === 'everyone' ? 'Delete this message for everyone? Copies already seen or saved cannot be recalled.' : 'Hide this message from your account?')) return;
-    const button = event.currentTarget; button.disabled = true;
-    try {
-      const result = await auth.request(`/chats/${chatId}/messages/${messageId}?scope=${scope}`, { method: 'DELETE' });
-      if (epoch !== s.epoch) return;
-      if (scope === 'me') hideMessage(chatId, messageId); else putMessage(chatId, result.message);
-      element.close(); renderMessages(chatId); queueRefresh();
-    } catch (error) { if (epoch === s.epoch && $('#action-error')) $('#action-error').textContent = error.message; }
-    finally { button.disabled = false; }
-  };
-  $('#delete-me').onclick = remove('me'); if ($('#delete-all')) $('#delete-all').onclick = remove('everyone');
-}
-
-function hideMessage(chatId, id) { s.hidden.add(id); s.messages.set(chatId, (s.messages.get(chatId) || []).filter(item => item.id !== id)); }
-
-function disconnect() {
-  clearTimeout(s.reconnect); s.reconnect = null;
-  const socket = s.socket; s.socket = null; socket?.close();
-}
-function sendTyping(active) { if (s.socket?.readyState === WebSocket.OPEN && s.socket.authenticated && s.selected) s.socket.send(JSON.stringify({ type: 'typing', chatId: s.selected, active })); }
-function connect() {
-  if (!s.self || s.socket) return;
-  const url = new URL('/ws', auth.server); url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
-  const socket = new WebSocket(url); s.socket = socket; const epoch = s.epoch;
-  $('#connection-state').textContent = 'Connecting…';
-  socket.onopen = async () => {
-    try { const token = await auth.token(); if (s.socket === socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'auth', token })); }
-    catch { socket.close(); }
-  };
-  socket.onerror = () => {}; // The close handler owns retries and user status.
-  socket.onclose = event => {
-    if (s.socket !== socket || epoch !== s.epoch) return;
-    s.socket = null;
-    if (event.code === 4008) { $('#connection-state').textContent = 'Close another LOLAN tab, then reload.'; return; }
-    $('#connection-state').textContent = 'Reconnecting…';
-    s.reconnect = setTimeout(() => connect(), Math.min(30000, 1000 * 2 ** Math.min(retryCount++, 5)) + Math.random() * 500);
-  };
-  socket.onmessage = event => {
-    if (s.socket !== socket || epoch !== s.epoch) return;
-    let data; try { data = JSON.parse(event.data); } catch { return; }
-    if (data.type === 'ready') {
-      if (data.userId !== s.self.id) { socket.close(); return; }
-      socket.authenticated = true; retryCount = 0; $('#connection-state').textContent = 'Connected';
-      syncChats().then(async () => {
-        if (epoch !== s.epoch) return;
-        if (s.selected && s.section === 'chats') { if (!$('#message-log')) renderConversation(); await loadMessages(s.selected); }
-      }).catch(error => { if (epoch === s.epoch) toast(error.message); }); return;
-    }
-    if (!socket.authenticated) return;
-    features.event(data);
-    if (['message.created', 'message.updated'].includes(data.type) && data.message) {
-      const known = (s.messages.get(data.chatId) || []).some(item => item.id === data.message.id);
-      putMessage(data.chatId, data.message); renderMessages(data.chatId); markRead(); queueRefresh();
-      if (data.type === 'message.created' && !known && data.message.senderId !== s.self.id) notifyMessage(data);
-    } else if (data.type === 'message.hidden') { hideMessage(data.chatId, data.messageId); renderMessages(data.chatId); queueRefresh(); }
-    else if (data.type === 'chats.changed') queueRefresh();
-    else if (data.type === 'chats.read') { const chat = s.chats.find(item => item.id === data.chatId); if (chat) chat.unread = 0; renderList(); }
-    else if (data.type === 'typing' && data.chatId === s.selected && $('#typing-status')) {
-      clearTimeout(typingTimer); $('#typing-status').classList.toggle('is-typing',data.active === true); $('#typing-status').textContent = data.active ? `@${s.users.get(data.userId)?.username || 'Contact'} is writing` : '';
-      typingTimer = setTimeout(() => { if ($('#typing-status')) { $('#typing-status').textContent = ''; $('#typing-status').classList.remove('is-typing'); } }, 4000);
-    }
-  };
-}
-
-function notifyMessage(event) {
-  if (!s.notify || document.visibilityState === 'visible' || !('Notification' in window) || Notification.permission !== 'granted') return;
-  try {
-    const notification = new Notification('New message on LOLAN', { body: `@${s.users.get(event.message.senderId)?.username || 'A contact'} sent you a message.`, tag: `lolan-${event.chatId}` });
-    notification.onclick = () => { window.focus(); location.hash = `/chats/${event.chatId}`; notification.close(); };
-    setTimeout(() => notification.close(), 12000);
-  } catch { /* Some mobile browsers require service-worker push instead. */ }
-}
-
-async function openDirect(user) {
-  const epoch = s.epoch;
-  try {
-    const result = await auth.request('/chats/direct', { method: 'POST', body: { userId: user.id } });
-    if (epoch !== s.epoch) return;
-    storeUsers(result.users); s.chats = [result.chat, ...s.chats.filter(item => item.id !== result.chat.id)];
-    document.querySelectorAll('dialog[open]').forEach(element => element.close());
-    const hash = `#/chats/${result.chat.id}`;
-    if (location.hash === hash) route(); else location.hash = hash;
-    renderList();
-  } catch (error) { if (epoch === s.epoch) toast(error.message); }
-}
-
-async function saveContact(user, save) {
-  const epoch = s.epoch;
-  await auth.request(`/contacts/${encodeURIComponent(user.id)}`, { method: save ? 'PUT' : 'DELETE' });
-  if (epoch !== s.epoch) return;
-  if (save) s.contacts.add(user.id); else s.contacts.delete(user.id);
-  toast(save ? 'Contact saved.' : 'Contact removed.');
-}
-
-async function showContacts() {
-  const epoch = s.epoch;
-  const element = dialog('contact', heading('Contacts', 'contact-title') + `<label class="search-box">${icon('search')}<input id="contact-search" type="search" placeholder="Find @username" aria-label="Find a LOLAN username" maxlength="25" autocomplete="off"></label><p id="contact-status" class="form-hint">Loading your contacts…</p><div id="contact-results" class="contact-list"></div>`);
-  let timer; let revision = 0; let saved = [];
-  const draw = users => {
-    if (epoch !== s.epoch || !element.open || !$('#contact-results')) return;
-    storeUsers(users);
-    $('#contact-results').innerHTML = users.map(user => `<div class="live-contact"><button class="contact-row" data-person="${esc(user.id)}">${avatar(user)}<span><strong>${esc(user.name)}</strong><span class="person-handle">@${esc(user.username)}</span></span></button><button class="icon-button" data-open="${esc(user.id)}" aria-label="Message ${esc(user.name)}" title="Message">${icon('chats')}</button></div>`).join('');
-    element.querySelectorAll('[data-person]').forEach(button => button.onclick = () => { element.close(); showProfile(s.users.get(button.dataset.person)); });
-    element.querySelectorAll('[data-open]').forEach(button => button.onclick = async () => { button.disabled = true; await openDirect(s.users.get(button.dataset.open)); if (button.isConnected) button.disabled = false; });
-    paintAvatars();
-  };
-  $('#contact-search').oninput = event => {
-    clearTimeout(timer); const current = ++revision; const query = event.target.value.trim().replace(/^@/, '');
-    if (!query) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; return; }
-    if (query.length < 2) { draw([]); $('#contact-status').textContent = 'Enter at least two characters.'; return; }
-    $('#contact-status').textContent = 'Searching…';
-    timer = setTimeout(async () => {
-      try {
-        const result = await auth.request(`/users?q=${encodeURIComponent(query)}`);
-        if (epoch !== s.epoch || current !== revision || !element.open || !$('#contact-status')) return;
-        draw(result.users); $('#contact-status').textContent = result.users.length ? 'Select a profile or start a chat.' : 'No matching usernames.';
-      } catch (error) { if (epoch === s.epoch && current === revision && $('#contact-status')) $('#contact-status').textContent = error.message; }
-    }, 350);
-  };
-  element.addEventListener('close', () => clearTimeout(timer), { once: true });
-  try {
-    const result = await auth.request('/contacts'); if (epoch !== s.epoch) return;
-    saved = result.users; s.contacts = new Set(saved.map(user => user.id)); storeUsers(saved);
-    if (revision === 0 && element.open && $('#contact-status')) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; }
-  } catch (error) { if (epoch === s.epoch && element.open && $('#contact-status')) $('#contact-status').textContent = error.message; }
-}
-
-function showProfile(user) {
-  if (!user || !s.self) return;
-  const mine = user.id === s.self.id; const epoch = s.epoch;
-  const element = dialog('profile', heading(mine ? 'Your profile' : 'Profile', 'profile-title') + `<div class="profile-content-wrap">${avatar(user)}<h3>${esc(user.name)}</h3><p class="person-handle">@${esc(user.username)}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}</div>` + (mine ? `<form id="profile-edit" class="account-form"><label>Display name<input name="name" maxlength="60" required value="${esc(user.name)}"></label><label>About you<textarea name="bio" maxlength="240" rows="2">${esc(user.bio)}</textarea></label><label>Change profile photo<input id="edit-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="profile-edit-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Save changes</button></form><div class="button-row"><button id="profile-settings" class="text-button">Settings</button><button id="profile-logout" class="text-button">Sign out</button></div>` : `<div class="button-row"><button id="profile-message" class="primary-button">${icon('chats')}Message</button><button id="profile-contact" class="secondary-button">${s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'}</button></div><p class="profile-note">You connect through your LOLAN username. Your Google email is not shown to other users.</p>`));
-  paintAvatars();
-  if (mine) {
-    $('#profile-settings').onclick = () => { element.close(); showSettings(); };
-    $('#profile-logout').onclick = async () => { try { await features.signOut(); } catch (error) { toast(error.message); } };
-    $('#profile-edit').onsubmit = async event => {
-      event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]'); button.disabled = true;
-      const values = new FormData(form); const file = $('#edit-photo').files[0]; let saved = false;
-      try {
-        const photo = file ? await preparePhoto(file) : null;
-        const result = await auth.request('/me', { method: 'PATCH', body: { name: values.get('name'), bio: values.get('bio') } });
-        if (epoch !== s.epoch) return;
-        s.self = result.user; storeUsers([result.user]); saved = true;
-        if (photo) { const uploaded = await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); if (epoch !== s.epoch) return; s.self = uploaded.user; storeUsers([uploaded.user]); }
-        renderNav(); renderList(); element.close(); toast('Profile updated.');
-      } catch (error) { if (epoch === s.epoch && $('#profile-edit-error')) { $('#profile-edit-error').textContent = `${saved ? 'Name and bio saved. Photo: ' : ''}${error.message}`; renderNav(); } }
-      finally { button.disabled = false; }
-    };
-  } else {
-    $('#profile-message').onclick = async event => { const button = event.currentTarget; button.disabled = true; await openDirect(user); if (button.isConnected) button.disabled = false; };
-    $('#profile-contact').onclick = async event => {
-      const button = event.currentTarget; button.disabled = true;
-      try { await saveContact(user, !s.contacts.has(user.id)); if (epoch === s.epoch && element.open) button.textContent = s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'; }
-      catch (error) { if (epoch === s.epoch) toast(error.message); }
-      finally { button.disabled = false; }
-    };
-    auth.request('/contacts').then(result => { if (epoch !== s.epoch || !element.open || !$('#profile-contact')) return; s.contacts = new Set(result.users.map(item => item.id)); $('#profile-contact').textContent = s.contacts.has(user.id) ? 'Remove contact' : 'Add contact'; }).catch(() => {});
-  }
-}
-
-function showSettings() {
-  const epoch = s.epoch;
-  const element = dialog('settings', heading('Settings', 'settings-title') + `<div class="setting-row"><div><strong>Browser notifications</strong><p>Receive message alerts on supported browsers.</p></div><input id="browser-notifications" type="checkbox" aria-label="Browser notifications" ${s.notify ? 'checked' : ''}></div><p class="profile-note">Background notifications require browser permission and server notification settings.</p><p class="profile-note">This release uses Google sign-in and secure connections, but messages are stored as readable text on the server. End-to-end encryption will be a separate upgrade.</p><button id="settings-profile" class="text-button">Edit your profile</button>`);
-  $('#settings-profile').onclick = () => { element.close(); showProfile(s.self); };
-  $('#browser-notifications').onchange = async event => {
-    const input = event.currentTarget; input.disabled = true;
-    try {
-      if (input.checked) {
-        if (!('Notification' in window)) throw new Error('This browser does not support these notifications.');
-        const permission = await Notification.requestPermission();
-        if (epoch !== s.epoch) return;
-        if (permission !== 'granted') throw new Error('Notifications are blocked. You can allow them in your browser’s site settings.');
-      }
-      if (epoch !== s.epoch) return; await features.enablePush(input.checked); s.notify = input.checked;
-      try { localStorage.setItem(`lolan.notifications.${s.self.id}`, String(s.notify)); } catch { /* Memory-only preference remains usable. */ }
-    } catch (error) { if (epoch === s.epoch) { s.notify = false; input.checked = false; toast(error.message); } }
-    finally { input.disabled = false; }
-  };
-}
-
-$('#search-icon').innerHTML = icon('search');
-$('#chat-search').oninput = event => { s.search = event.target.value; renderList(); };
-document.querySelectorAll('[data-filter]').forEach(button => button.onclick = () => { s.filter = button.dataset.filter; renderList(); });
-$('#contacts-button').onclick = showContacts;
-window.addEventListener('hashchange', () => route());
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || !s.self) return;
-  if (!s.socket) { clearTimeout(s.reconnect); connect(); }
-  const epoch = s.epoch;
-  syncChats().then(() => { if (epoch === s.epoch && s.section === 'chats' && s.selected) return loadMessages(s.selected); }).catch(error => { if (epoch === s.epoch) toast(error.message); });
-});
-window.addEventListener('pagehide', disconnect);
-window.addEventListener('pageshow', () => { if (s.self) connect(); });
-
-// Support /lolan-cinema/ROOM paths on hosts that rewrite unknown paths to index.html.
-const cinemaPath = location.pathname.match(/\/lolan-cinema\/([^/]+)\/?$/);
-if (cinemaPath) history.replaceState(null, '', `${location.pathname.slice(0, cinemaPath.index)}/#/lolan-cinema/${cinemaPath[1]}`);
-
-if (location.protocol === 'file:') {
-  authScreen(`<h1>LOLAN needs a web address.</h1><p>Open this page through a web server (any static host or a local server). Double-clicking <code>index.html</code> uses a <code>file://</code> address, which blocks Firebase and module scripts.</p><p class="form-hint">For quick local testing, use VS Code Live Server, or run <code>python -m http.server 5500</code> inside the <code>frontend</code> folder and open <code>http://localhost:5500</code>.</p>`);
-} else {
-  try { auth = await createAuth(config); auth.onChange(user => bootAccount(user)); }
-  catch (error) { authScreen(`<h1>Finish connecting LOLAN.</h1><p>${esc(error.message)}</p><p class="form-hint">Check the CONFIG block at the top of this page’s script (Render URL and Firebase web settings).</p>`); }
-}
-
-  </script>
-<script>
-(function(){
-var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-var fab=document.createElement('button');fab.id='fab';fab.setAttribute('aria-label','New chat');fab.textContent='+';
-fab.onclick=function(){var b=document.getElementById('contacts-button');b&&b.click()};
-document.body.appendChild(fab);
-var fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
-var RULES=[[/happy birthday|congrats/i,['🎉','🥳','🎊']],[/love you/i,['❤️','💜','💖']],[/good morning/i,['☀️','🌼']],[/\bfire\b|🔥/i,['🔥']],[/\blol\b|😂/i,['😂','🤣']],[/🎉|🥳/,['🎉','🥳']],[/❤️/,['❤️']],[/☀️/,['☀️']]];
-function burst(set){var n=22;document.body.classList.add('fx-glow');setTimeout(function(){document.body.classList.remove('fx-glow')},2400);
-for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=set[i%set.length];s.style.cssText='left:'+Math.random()*100+'%;--x:'+(Math.random()*120-60)+'px;--d:'+(2+Math.random()*1.6)+'s';fx.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),4000)}}
-var lastKey='';
-new MutationObserver(function(){if(ls('lolan.fx')==='off')return;
-var all=document.querySelectorAll('.message-log .message:not(.message-deleted)');if(!all.length){lastKey='';return}
-var last=all[all.length-1],key=all.length+'|'+last.textContent;if(key===lastKey)return;
-var first=lastKey==='';lastKey=key;if(first)return;
-var t=last.textContent;for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){burst(RULES[i][1]);break}
-}).observe(document.body,{childList:true,subtree:true});
-// Settings: opening theme + screen effects
-var THEMES=[['obsidian','Obsidian Pulse'],['cinema','Midnight Cinema'],['aurora','Aurora Lounge']];
-new MutationObserver(function(){var d=document.getElementById('settings-dialog');
-if(!d||!d.open||d.querySelector('.theme-pills'))return;
-var cur=ls('lolan.openTheme')||'obsidian',on=ls('lolan.fx')!=='off';
-var box=document.createElement('div');box.innerHTML='<div class="setting-row" style="display:block"><strong>Opening theme</strong><div class="theme-pills">'+THEMES.map(function(t){return '<button type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'">'+t[1]+'</button>'}).join('')+'</div></div><div class="setting-row"><div><strong>Chat Screen Effects</strong><p>Reactive emoji animations</p></div><input id="fx-toggle" type="checkbox" aria-label="Chat Screen Effects"'+(on?' checked':'')+'></div>';
-while(box.firstChild)d.appendChild(box.firstChild);
-d.querySelectorAll('.theme-pills button').forEach(function(b){b.onclick=function(){ls('lolan.openTheme',b.dataset.t);d.querySelectorAll('.theme-pills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
-d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checked?'on':'off')};
-}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
-})();
-</script>
-</body>
-</html>
+    root.innerHTML=`<div class="signals-page"><header class="signals-top"><div><h1>Signals</h1><p>Small moments · 24h</p></div><button id="new-signal" class="primary-button">+ Signal</button></header><div id="signal-feed" class="signal-pager" tabindex="0" aria-label="Signals: swipe up or down for pe
