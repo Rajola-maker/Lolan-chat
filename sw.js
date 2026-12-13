@@ -1,7 +1,7 @@
 /* LOLAN service worker: offline app shell + Web Push (works with the phone locked). */
 const SHELL = 'lolan-shell-v3';
 const LIBS = 'lolan-libs-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -56,8 +56,8 @@ self.addEventListener('push', event => {
     const isCall = data.kind === 'call';
     await self.registration.showNotification(data.title || 'LOLAN', {
       body: data.body || 'You have a new notification.',
-      icon: './icons/icon-192.png',
-      badge: './icons/badge-96.png',
+      icon: './icon-192.png',
+      badge: './badge-96.png',
       tag: data.tag || (isCall ? 'lolan-call' : 'lolan'),
       renotify: true,
       requireInteraction: isCall,
