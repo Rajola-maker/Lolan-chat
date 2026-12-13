@@ -1535,7 +1535,7 @@ function renderList() {
 }
 function renderNav() {
   if (!s.self) return;
-  $('#floating-nav').innerHTML = `<a class="rail-brand desktop-only" href="#/chats" aria-label="LOLAN home">L</a>` + ['chats', 'signals', 'movies', 'calls'].map(name => `<a class="nav-item" href="#/${name}" title="${name}" aria-label="${name}" ${s.section === name ? 'aria-current="page"' : ''}>${icon(name)}<span class="nav-label">${name[0].toUpperCase() + name.slice(1)}</span></a>`).join('') + `<button class="nav-item desktop-only" id="rail-contacts" aria-label="Contacts" title="Contacts">${icon('contacts')}</button><button class="nav-item desktop-only" id="rail-groups" aria-label="Groups" title="Groups">${icon('group')}</button><span class="rail-spacer desktop-only"></span><button class="nav-item desktop-only" id="rail-settings" aria-label="Settings" title="Settings">${icon('settings')}<span class="nav-label">Settings</span></button><button class="nav-item rail-profile desktop-only" id="rail-profile" aria-label="Your profile" title="Your profile">${avatar(s.self)}</button>`;
+  $('#floating-nav').innerHTML = `<a class="rail-brand desktop-only" href="#/chats" aria-label="LOLAN home">L</a>` + ['chats', 'signals', 'movies', 'calls'].map(name => `<a class="nav-item" href="#/${name}" title="${name}" aria-label="${name}" ${s.section === name ? 'aria-current="page"' : ''}>${icon(name)}<span class="nav-label">${name[0].toUpperCase() + name.slice(1)}</span></a>`).join('') + `<button class="nav-item desktop-only" id="rail-contacts" aria-label="Contacts" title="Contacts">${icon('contacts')}</button><button class="nav-item desktop-only" id="rail-groups" aria-label="Groups" title="Groups">${icon('group')}</button><span class="rail-spacer desktop-only"></span><button class="nav-item desktop-only" id="rail-settings" aria-label="Settings" title="Settings">${icon('settings')}<span class="nav-label">Settings</span></button>`;
   $('#rail-contacts').onclick = showContacts; $('#rail-groups').onclick = features.groups;
   $('#mobile-profile').innerHTML = avatar(s.self); $('#mobile-profile').onclick = () => showProfile(s.self);
   $('#rail-settings').onclick = showSettings; $('#rail-profile').onclick = () => showProfile(s.self); paintAvatars();
@@ -2027,5 +2027,137 @@ d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checke
 }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 })();
 </script>
-<script>(function(){function u(){var h=location.hash;document.body.classList.toggle('l3-sub',/^#\/chats\/.+/.test(h)||/^#\/(room|rooms|call|watch|lolan-cinema)/.test(h))}addEventListener('hashchange',u);addEventListener('DOMContentLoaded',u);u()})();</script></body>
+<style id="lolan-user-polish">
+/* Calm, compact navigation and restrained visual treatment. */
+.sidebar-brand #mobile-profile{
+  display:grid;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  border-radius:50%;
+  padding:0;
+  margin:0;
+  background:#141417;
+  border:1px solid #27272A;
+}
+.sidebar-brand #mobile-profile .avatar{
+  width:42px;
+  height:42px;
+  border:0;
+  font-size:13px;
+}
+
+@media(max-width:740px){
+  body .floating-nav,
+  body.mobile-chat-open .floating-nav,
+  body.l3-sub .floating-nav{
+    display:flex;
+  }
+  body.mobile-chat-open .floating-nav{
+    position:fixed;
+  }
+  body .floating-nav .nav-item[aria-current=page],
+  body.mobile-chat-open .floating-nav .nav-item[aria-current=page],
+  body.l3-sub .floating-nav .nav-item[aria-current=page]{
+    box-shadow:none;
+  }
+  #profile-dialog,
+  #settings-dialog,
+  #contact-dialog,
+  #message-dialog,
+  #live-call-dialog{
+    padding:0;
+  }
+}
+
+@media(min-width:741px){
+  body.l3-sub .floating-nav{
+    display:flex;
+  }
+  body.l3-sub #main-content{
+    padding-left:76px;
+  }
+  .l3-room{
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr);
+  }
+  .l3-room .l3-stagev{
+    width:min(860px,calc(100vw - 540px));
+    justify-self:center;
+  }
+  .l3-room .l3-log,
+  .l3-room .l3-rt,
+  .l3-room .l3-react,
+  .l3-room .l3-rf{
+    width:min(860px,calc(100vw - 540px));
+    justify-self:center;
+  }
+  .chat-workspace{
+    grid-template-columns:354px minmax(0,1fr);
+  }
+}
+
+/* Remove decorative glow and synthetic "vibe" treatment. */
+.brand-mark,
+#fab,
+.send-button,
+.l3-inv,
+.filters button[aria-pressed=true],
+.unread-badge,
+.l3-seg .on,
+.primary-button,
+.l3-lr,
+.l3-moods button.on,
+.l3-bgs button.on,
+#profile-dialog .profile-content-wrap .avatar,
+.rc-seen,
+.typing-status.is-typing::before,
+#peer-presence[data-on="1"]::before,
+.floating-nav .nav-item[aria-current=page]{
+  box-shadow:none;
+  text-shadow:none;
+  filter:none;
+}
+#lolan-splash::before{
+  display:none;
+}
+#lolan-splash .sp-mark{
+  border-radius:24px;
+  background:#6366F1;
+  box-shadow:none;
+  animation:none;
+}
+#lolan-splash .sp-ring{
+  opacity:.18;
+  box-shadow:none;
+  animation-duration:12s;
+}
+.sp-bar i{
+  background:#6366F1;
+  box-shadow:none;
+}
+.l3-crow.sel{
+  box-shadow:none;
+}
+</style>
+<script>
+(function(){
+  function u(){
+    var h=location.hash;
+    document.body.classList.toggle('l3-sub',
+      /^#\/(room|rooms|call|watch|lolan-cinema)/.test(h));
+  }
+  addEventListener('hashchange',u);
+  addEventListener('DOMContentLoaded',u);
+  u();
+
+  var nav=document.getElementById('floating-nav');
+  if(nav){
+    var profileButton=document.getElementById('rail-profile');
+    if(profileButton)profileButton.remove();
+  }
+})();
+</script>
+</body>
 </html>
